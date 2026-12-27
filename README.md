@@ -77,7 +77,7 @@ from **R** package metadata.
 its `CITATION` file, if present. **cffr** works best if your package
 passes `R CMD check` or `devtools::check()`.
 
-As of 2026-12-14 there are at least 633 repositories on GitHub using
+As of 2026-12-27 there are at least 660 repositories on GitHub using
 **cffr**. [Browse the search
 results](https://github.com/search?q=cffr%20path%3A**%2FCITATION.cff&type=code).
 
@@ -150,7 +150,7 @@ test <- cff_create("knitr")
     type: software
     license: GPL-1.0-only
     title: 'knitr: A General-Purpose Package for Dynamic Report Generation in R'
-    version: '1.52'
+    version: '1.53'
     identifiers:
     - type: doi
       value: 10.32614/CRAN.package.knitr
@@ -170,13 +170,13 @@ test <- cff_create("knitr")
         orcid: https://orcid.org/0000-0003-0645-5666
         email: xie@yihui.name
       year: '2026'
-      notes: R package version 1.52
+      notes: R package version 1.53
       url: https://yihui.org/knitr/
     repository: https://CRAN.R-project.org/package=knitr
     repository-code: https://github.com/yihui/knitr
-    commit: '1.52'
+    commit: '1.53'
     url: https://yihui.org/knitr/
-    date-released: '2026-09-06'
+    date-released: '2026-12-23'
     contact:
     - family-names: Xie
       given-names: Yihui
@@ -250,7 +250,7 @@ test <- cff_create("knitr")
         orcid: https://orcid.org/0000-0003-0645-5666
       year: '2025'
       doi: 10.32614/CRAN.package.evaluate
-      version: '>= 0.15'
+      version: '>= 1.0.0'
     - type: software
       title: 'highr: Syntax Highlighting for R Source Code'
       notes: Imports
@@ -359,6 +359,18 @@ test <- cff_create("knitr")
       year: '2023'
       doi: 10.32614/CRAN.package.htmlwidgets
       version: '>= 0.7'
+    - type: software
+      title: 'mirai: Minimalist Async Evaluation Framework for R'
+      notes: Suggests
+      url: https://mirai.r-lib.org
+      repository: https://CRAN.R-project.org/package=mirai
+      authors:
+      - family-names: Gao
+        given-names: Charlie
+        email: charlie.gao@posit.co
+        orcid: https://orcid.org/0000-0002-0750-061X
+      year: '2026'
+      doi: 10.32614/CRAN.package.mirai
     - type: software
       title: 'otel: OpenTelemetry R API'
       notes: Suggests
