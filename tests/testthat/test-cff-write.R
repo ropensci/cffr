@@ -12,6 +12,17 @@ test_that("cff_write writes and validates basic cff files", {
   expect_snapshot_file(tmp)
 })
 
+test_that("cff_write_file closes its file connection", {
+  tmp <- withr::local_tempfile(fileext = ".cff")
+  # Discard connections left by other code.
+  invisible(gc())
+  before <- length(getAllConnections())
+  cff_write_file(cff(), tmp, encoding = "UTF-8", verbose = FALSE)
+
+  expect_length(getAllConnections(), before)
+  expect_true(cff_validate(tmp, verbose = FALSE))
+})
+
 test_that("cff_write creates missing output directories", {
   desc_file <- system.file("examples/DESCRIPTION_basic", package = "cffr")
   desc_file <- cff_create(desc_file)

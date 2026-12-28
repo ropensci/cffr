@@ -11,6 +11,25 @@ test_that("cff_read reports invalid paths and file types", {
   )
 })
 
+test_that("cff_read rejects files named like an installed package", {
+  withr::local_dir(withr::local_tempdir())
+  writeLines("text", "cli")
+
+  expect_snapshot(cff_read("cli"), error = TRUE)
+})
+
+test_that("cff_read_description accepts a package directory", {
+  path <- local_mock_package(local_dir = FALSE)
+  from_dir <- cff_read_description(path, gh_keywords = FALSE)
+  from_file <- cff_read_description(
+    file.path(path, "DESCRIPTION"),
+    gh_keywords = FALSE
+  )
+
+  expect_identical(from_dir, from_file)
+  expect_true(cff_validate(from_dir, verbose = FALSE))
+})
+
 test_that("cff_read_cff_citation reads and validates cff files", {
   expect_snapshot(cff_read_cff_citation("a"), error = TRUE)
 

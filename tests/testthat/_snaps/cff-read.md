@@ -15,6 +15,14 @@
       ! 'abcde' does not exist.
       i Check the '.' directory.
 
+# cff_read rejects files named like an installed package
+
+    Code
+      cff_read("cli")
+    Condition
+      Error in `cff_read()`:
+      ! Cannot read 'cli'.
+
 # cff_read_cff_citation reads and validates cff files
 
     Code

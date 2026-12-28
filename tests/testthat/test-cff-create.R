@@ -41,6 +41,10 @@ test_that("cff_create reports unsupported input sources", {
   expect_snapshot(cff_create("uanuanua"), error = TRUE)
 })
 
+test_that("cff_create suggests cff_read for BibTeX files", {
+  expect_snapshot(cff_create("references.bib"), error = TRUE)
+})
+
 test_that("cff_create produces valid cff from all DESCRIPTION fixtures", {
   allfiles <- list.files(
     system.file("examples", package = "cffr"),

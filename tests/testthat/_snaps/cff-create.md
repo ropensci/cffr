@@ -57,6 +57,15 @@
       ! `x` is not a supported source.
       i If it is a package, you may need to install it with `utils::install.packages()`.
 
+# cff_create suggests cff_read for BibTeX files
+
+    Code
+      cff_create("references.bib")
+    Condition
+      Error in `cff_create()`:
+      ! `x` is not a supported source.
+      i Try `cffr::cff_read()`.
+
 # cff_create does not generate preferred citations automatically
 
     Code

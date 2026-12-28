@@ -172,7 +172,8 @@ cff_write_file <- function(citat, outfile, encoding, verbose) {
 
   full_text <- cff_output_lines(citat)
   fh <- file(outfile, encoding = encoding)
-  on.exit(if (isOpen(fh)) close(fh))
+  # `writeLines()` opens and closes `fh` but does not destroy it.
+  on.exit(close(fh))
   writeLines(full_text, fh)
 
   if (verbose) {
