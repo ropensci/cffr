@@ -1,5 +1,8 @@
 url: https://docs.ropensci.org/cffr
 
+repo:
+  branch: main
+
 template:
   bootstrap: 5
   light-switch: true
@@ -8,14 +11,32 @@ template:
       creator: '@dhernangomez'
       card: summary_large_image
 
-repo:
-  branch: main
+navbar:
+  structure:
+    left:
+    - intro
+    - reference
+    - articles
+    - tutorials
+    - news
+    right:
+    - search
+    - github
+    - lightswitch
 
 home:
   title: cffr | Generate Citation File Format (CFF) metadata for R packages
   description: >
     Generate, read, write and validate Citation File Format metadata for R
     packages.
+
+authors:
+  Diego Hernangómez:
+    href: https://dieghernan.github.io/
+  João Martins:
+    href: https://github.com/zambujo/
+  Scott Chamberlain:
+    href: https://scottchamberlain.info/
 
 reference:
 - title: Create and maintain `CITATION.cff` files
@@ -79,27 +100,6 @@ reference:
   desc: Superseded interfaces retained for compatibility.
 - contents:
   - has_concept("deprecated", internal = TRUE)
-
-navbar:
-  structure:
-    left:
-    - intro
-    - reference
-    - articles
-    - tutorials
-    - news
-    right:
-    - search
-    - github
-    - lightswitch
-
-authors:
-  Diego Hernangómez:
-    href: https://dieghernan.github.io/
-  João Martins:
-    href: https://github.com/zambujo/
-  Scott Chamberlain:
-    href: https://scottchamberlain.info/
 
 articles:
 - title: Guides
