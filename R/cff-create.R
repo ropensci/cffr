@@ -157,6 +157,18 @@ cff_create <- function(
   cffobjend
 }
 
+#' Build a `cff` object and locate its `DESCRIPTION` file
+#'
+#' Merge the metadata from `DESCRIPTION` and `CITATION` when available. The
+#' keys and dependencies are added later by `cff_create()`.
+#'
+#' @inheritParams cff_create
+#' @param dependencies Not used.
+#' @param hint_source The type of source, as returned by `cff_source_hint()`.
+#' @param call The execution environment used to report errors.
+#' @returns A list with `desc_path`, which is `NULL` when `x` is a `cff` object,
+#'   and `cffobjend`, a `cff` object.
+#' @noRd
 build_cff_and_paths <- function(
   x,
   cff_version = "1.2.0",

@@ -253,6 +253,16 @@ create_person_from_r <- function(person) {
   pers_cff
 }
 
+#' Convert a string to the keys of a CFF person or entity
+#'
+#' Parse the name with the BibTeX rules. If there is no given name, the input is
+#' considered an entity. Metadata in the format of [utils::person()], such as
+#' the email or comments, are also extracted.
+#'
+#' @param as_bib_text A string with a single person or entity.
+#' @returns A named list with valid `definitions.person` or
+#'   `definitions.entity` keys.
+#' @noRd
 create_person_from_txt <- function(as_bib_text) {
   # Extract comments using R patterns.
   # Locate comments with the default format.person() pattern.

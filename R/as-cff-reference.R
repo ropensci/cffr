@@ -1,5 +1,10 @@
-#' Internal functions for `as_cff.bibentry` method
+#' Convert a `bibentry` object to a list of CFF references
 #'
+#' Duplicate entries are removed. This is the workhorse of `as_cff.bibentry()`.
+#'
+#' @param x A `bibentry` object.
+#' @returns An unclassed list with one element per entry. See
+#'   `make_cff_reference()`.
 #' @noRd
 as_cff_reference <- function(x) {
   # Always require an unnamed bibentry.
@@ -14,6 +19,12 @@ as_cff_reference <- function(x) {
   the_list
 }
 
+#' Convert a single `bibentry` to the keys of a CFF reference
+#'
+#' @param bib A `bibentry` object with one entry.
+#' @returns A named list with valid `definitions.reference` keys, or `NULL` when
+#'   the entry has no title.
+#' @noRd
 make_cff_reference <- function(bib) {
   # Get BibTeX entry ----
   cit_list <- get_bibtex_entry(bib)

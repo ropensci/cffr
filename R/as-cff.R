@@ -166,8 +166,10 @@ as.cff <- function(x) {
 
 # Helper ----
 
-#' Recursively clean lists
+#' Recursively drop elements of length zero from nested lists
 #'
+#' @param x An object to be cleaned. Only lists are modified.
+#' @returns The cleaned object.
 #' @noRd
 rapply_drop_null <- function(x) {
   if (is.list(x) && length(x) > 0) {
@@ -232,8 +234,16 @@ rapply_class <- function(x) {
   xend
 }
 
-# https://adv-r.hadley.nz/s3.html#s3-constructor
-# Constructor.
+#' Constructor of `cff` objects
+#'
+#' Clean the strings of a list, drop empty elements and duplicate names and
+#' assign the `cff` class and subclasses recursively. The result is not
+#' validated. See <https://adv-r.hadley.nz/s3.html#s3-constructor>.
+#'
+#' @param x A list.
+#' @returns A `cff` object, with the corresponding subclass when `x` has the
+#'   structure of a person, a reference or a list of them.
+#' @noRd
 new_cff <- function(x) {
   # Clean all strings recursively.
 

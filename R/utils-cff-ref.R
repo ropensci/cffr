@@ -226,7 +226,10 @@ add_conference <- function(field_list) {
   field_list
 }
 
-#' Adapt CFF keys to BibTeX entries
+#' Add the `thesis-type` key to theses
+#' @param cit_list A list with the fields of the entry, including
+#'   `bibtex_entry`.
+#' @returns The list, unchanged when the entry is not a thesis.
 #' @noRd
 add_thesis <- function(cit_list) {
   bibtex_entry <- cit_list$bibtex_entry

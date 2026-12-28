@@ -30,10 +30,11 @@ is_url <- function(url) {
   x
 }
 
-#' Check whether a string contains a substring
+#' Check whether a string matches a regular expression
 #'
-#' @param x A string.
-#' @param sub A substring to be evaluated.
+#' @param x A string or `NULL`.
+#' @param sub A regular expression, as used by [base::grep()].
+#' @returns A logical value. It is `FALSE` when `x` is `NULL`.
 #' @noRd
 is_substring <- function(x, sub) {
   if (is.null(x)) {
@@ -54,8 +55,12 @@ is_cff <- function(x) {
   inherits(x, "cff")
 }
 
-#' Check whether an object is a `CITATION.cff` file
-#' @param x An object to be evaluated.
+#' Check whether a path has the `.cff` extension
+#'
+#' Neither the existence nor the content of the file is checked.
+#'
+#' @param x A path to be evaluated.
+#' @returns A logical value.
 #' @noRd
 is_cff_file <- function(x) {
   src <- detect_x_source(x)
@@ -63,8 +68,9 @@ is_cff_file <- function(x) {
   val
 }
 
-#' Check whether a URL is from GitHub
-#' @param x An object to be evaluated.
+#' Check whether the `repository-code` key is a GitHub URL
+#' @param x A `cff` object or a list with a `repository-code` element.
+#' @returns A logical value.
 #' @noRd
 is_github <- function(x) {
   res <- isTRUE(grep("^http[a-z]://github.com/", x["repository-code"]) == 1)

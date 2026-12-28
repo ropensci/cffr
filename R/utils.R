@@ -1,8 +1,12 @@
 # Utility functions used in the package.
 
-#' Clean strings
+#' Collapse and clean strings
 #'
-#' @param str A string to be cleaned.
+#' Collapse the input to a single string, remove braces and redundant blanks and
+#' convert the result to UTF-8.
+#'
+#' @param str A vector to be cleaned.
+#' @returns A single string, or `NULL` when the result is empty or `"NA"`.
 #' @noRd
 clean_str <- function(str) {
   # Collapse to a single string.
@@ -31,8 +35,12 @@ clean_str <- function(str) {
   clean
 }
 
-#' Drop `NULL` values from a list
-#' @param x A list to be cleaned.
+#' Drop elements of length zero from a list
+#'
+#' This includes `NULL` values and empty vectors or lists.
+#'
+#' @param x A list to be cleaned. `cff` objects are returned unchanged.
+#' @returns The list without empty elements.
 #' @source https://github.com/cboettig/codemeta/blob/master/R/utils.R
 #' @noRd
 drop_null <- function(x) {
@@ -112,8 +120,12 @@ normalize_repository_url <- function(x) {
 
 #' Detect current repositories
 #'
-#' Detect the current repositories of the user. If not set, use CRAN.
-#' @param repos Current repositories setup.
+#' Detect the current repositories of the user, excluding RSPM, Posit and
+#' RStudio mirrors. If CRAN is not set after removing them, use the CRAN cloud
+#' mirror.
+#'
+#' @param repos A named character vector with the current repositories.
+#' @returns A named character vector that always includes `CRAN`.
 #' @noRd
 detect_repos <- function(repos = getOption("repos")) {
   # Ignore RSPM.
@@ -227,6 +239,15 @@ guess_cff_named_part <- function(x) {
   "unclear"
 }
 
+#' Guess the CFF structure of a list
+#'
+#' Named lists are identified by their own names and unnamed lists by the names
+#' of their first element.
+#'
+#' @param x A list.
+#' @returns A string: `"cff_full"`, `"cff_pers"`, `"cff_ref"`,
+#'   `"cff_pers_lst"`, `"cff_ref_lst"` or `"unclear"`.
+#' @noRd
 guess_cff_part <- function(x) {
   named <- is_named(x)
   if (named) {
@@ -246,6 +267,17 @@ guess_cff_part <- function(x) {
   fin
 }
 
+#' Detect the type of source supplied by the user
+#'
+#' Installed packages take precedence over paths. Paths are identified by
+#' pattern matching only, so the file may not exist.
+#'
+#' @param x An object to be evaluated. Only the first element of vectors is
+#'   used.
+#' @returns A string: `"indev"` when `x` is missing or `NULL`, `"cff_obj"`,
+#'   `"package"`, `"cff_citation"`, `"bib"`, `"citation"`, `"description"` or
+#'   `"dontknow"`.
+#' @noRd
 detect_x_source <- function(x) {
   if (any(missing(x), is.null(x))) {
     return("indev")
@@ -289,6 +321,14 @@ file_path_or_null <- function(x) {
   NULL
 }
 
+#' Read a `DESCRIPTION` file while preserving legacy encodings
+#'
+#' Files that declare an encoding other than UTF-8 are converted to UTF-8
+#' before parsing. The original value of `Encoding` is retained.
+#'
+#' @param path A path to a `DESCRIPTION` file or to its directory.
+#' @returns A `description` object, as created by [desc::desc()].
+#' @noRd
 cff_read_description_file <- function(path) {
   file <- if (dir.exists(path)) file.path(path, "DESCRIPTION") else path
   lines <- readLines(file, warn = FALSE)
@@ -343,7 +383,12 @@ clean_package_meta <- function(meta) {
   meta
 }
 
-# Convert a `DESCRIPTION` object to a metadata object with `desc`.
+#' Convert a `DESCRIPTION` file to a metadata object
+#'
+#' @param x A path to a `DESCRIPTION` file.
+#' @returns A `packageDescription` object, as created by
+#'   [utils::packageDescription()].
+#' @noRd
 desc_to_meta <- function(x) {
   src <- x
   my_meta <- cff_read_description_file(src)

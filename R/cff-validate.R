@@ -129,7 +129,10 @@ cff_validate <- function(x = "CITATION.cff", verbose = TRUE) {
   invisible(result)
 }
 
-# Validate schema.
+#' Validate a JSON string against a JSON schema
+#' @param cit_temp A JSON string.
+#' @param schema_temp A path to the JSON schema.
+#' @returns A logical value. If `FALSE`, it has an `"errors"` attribute.
 #' @noRd
 validate_schema <- function(cit_temp, schema_temp) {
   x <- suppressMessages(jsonvalidate::json_validate(

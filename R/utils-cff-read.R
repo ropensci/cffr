@@ -35,7 +35,9 @@ get_desc_authors <- function(pkg, authors_roles = c("aut", "cre")) {
   get_all_authors
 }
 
-#' Mapped to Maintainer
+#' Map all people with the maintainer role (`"cre"`)
+#' @param pkg A `description` object.
+#' @returns A `cff_pers_lst` object, or `NULL` when there are no maintainers.
 #' @noRd
 get_desc_contacts <- function(pkg) {
   persons <- as.person(pkg$get_authors())
@@ -139,7 +141,13 @@ get_desc_license <- function(pkg) {
   license_char
 }
 
-#' Try to get Repository
+#' Get the URL of the package repository
+#'
+#' Use, in this order, a URL in `Repository`, Bioconductor when `biocViews` is
+#' present, CRAN when declared in `Repository` and the available repositories.
+#'
+#' @param pkg A `description` object.
+#' @returns A URL, or `NULL` when the package is not found.
 #' @noRd
 get_desc_repository <- function(pkg) {
   name <- pkg$get("Package")

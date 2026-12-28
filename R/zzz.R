@@ -1,6 +1,10 @@
 # nocov start
 
-# Detect repositories on package load.
+#' Cache the available packages on package load
+#'
+#' Store the package names and repositories in `avail_on_init`, which is used
+#' by `search_on_repos()`.
+#' @noRd
 .onLoad <- function(libname, pkgname) {
   avail_on_init <- as.data.frame(available.packages(
     repos = detect_repos()
