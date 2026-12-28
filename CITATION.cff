@@ -48,19 +48,15 @@ contact:
   email: diego.hernangomezherrero@gmail.com
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
-- attribution
-- citation
-- credit
-- citation-files
 - cff
-- metadata
+- citation
 - citation-file-format
 - cran
+- metadata
 - r
 - r-package
 - ropensci
 - rstats
-- r-cran
 references:
 - type: generic
   title: Citation File Format

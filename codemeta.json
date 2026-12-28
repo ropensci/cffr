@@ -234,7 +234,7 @@
   },
   "applicationCategory": "CitationManagement",
   "isPartOf": "https://ropensci.org",
-  "keywords": ["attribution", "citation", "credit", "citation-files", "cff", "metadata", "citation-file-format", "cran", "r", "r-package", "ropensci", "rstats", "r-cran"],
+  "keywords": ["cff", "citation", "citation-file-format", "cran", "metadata", "r", "r-package", "ropensci", "rstats"],
   "fileSize": "1058.007KB",
   "citation": [
     {
