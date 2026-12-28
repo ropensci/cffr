@@ -39,6 +39,7 @@ your in-development package.
 \item A path to a \code{CITATION.cff} file (\code{"CITATION.cff"}).
 \item The name of an installed package (\code{"jsonlite"}).
 \item A path to a \code{DESCRIPTION} file (\code{"DESCRIPTION"}).
+\item A named list with the arguments of \code{\link[utils:bibentry]{utils::bibentry()}}.
 }}
 
 \item{...}{Additional arguments passed to or from methods.}
@@ -46,7 +47,8 @@ your in-development package.
 \item{what}{Fields to extract from a full \code{cff} object. It can be:
 \itemize{
 \item \code{preferred}: Create a single entry with the main citation information
-of the package (key \code{preferred-citation}).
+of the package (key \code{preferred-citation}). If this key is missing, the
+entry is generated from the main metadata of \code{x}.
 \item \code{references}: Extract all entries of the \code{references} key.
 \item \code{all}: Extract both the \code{preferred-citation} and \code{references} keys.
 }
@@ -124,7 +126,7 @@ Haines R, The Ruby Citation File Format Developers (2022).
 "Ruby CFF Library." \doi{10.5281/zenodo.7294987}.
 \url{https://github.com/citation-file-format/ruby-cff}.
 
-Hernangómez D (2022). "BibTeX and CFF, a potential crosswalk."
+Hernangómez D (2022). "BibTeX and CFF."
 \CRANpkg{cffr} vignette.
 \url{https://docs.ropensci.org/cffr/articles/bibtex-cff.html}.
 }

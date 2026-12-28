@@ -21,12 +21,14 @@ your in-development package.
 \item A path to a \code{CITATION.cff} file (\code{"CITATION.cff"}).
 \item The name of an installed package (\code{"jsonlite"}).
 \item A path to a \code{DESCRIPTION} file (\code{"DESCRIPTION"}).
+\item A named list with the arguments of \code{\link[utils:bibentry]{utils::bibentry()}}.
 }}
 
 \item{what}{Fields to extract from a full \code{cff} object. It can be:
 \itemize{
 \item \code{preferred}: Create a single entry with the main citation information
-of the package (key \code{preferred-citation}).
+of the package (key \code{preferred-citation}). If this key is missing, the
+entry is generated from the main metadata of \code{x}.
 \item \code{references}: Extract all entries of the \code{references} key.
 \item \code{all}: Extract both the \code{preferred-citation} and \code{references} keys.
 }

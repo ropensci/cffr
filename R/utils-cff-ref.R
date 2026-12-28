@@ -59,7 +59,8 @@ get_bibtex_fields <- function(cit_list) {
   # edition journal month publisher title volume year
 
   # Mapped fields:
-  # author booktitle series chapter editor howpublished note number
+  # address author booktitle chapter editor howpublished note number pages
+  # series
 
   nm[nm == "author"] <- "authors"
   # Create collection-title.
@@ -97,10 +98,9 @@ get_bibtex_fields <- function(cit_list) {
   }
 
   # Not mapped:
-  # annote crossref key organization series type
+  # annote crossref key organization type
   #
-  # Fields address, organization, series and type are handled in the main
-  # function.
+  # Fields organization and type are handled in the main function.
   # key is a special field, handled separately.
   # Ignored fields: annote, crossref.
 

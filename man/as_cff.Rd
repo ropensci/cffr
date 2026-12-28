@@ -43,6 +43,9 @@ list.}
 corresponding subclass.
 }
 
+The \code{person}, \code{bibentry} and \code{Bibtex} methods return \code{NULL} when \code{x} has no
+content to convert.
+
 Learn more about the \CRANpkg{cffr} class system in \link{cff_class}.
 }
 \description{
@@ -93,7 +96,7 @@ a_bib <- toBibtex(a_cit)
 
 a_bib
 
-as_cff(a_cit)
+as_cff(a_bib)
 
 }
 \seealso{

@@ -26,8 +26,8 @@
 #' - You included your `DESCRIPTION` or `inst/CITATION` file in a commit but
 #'   did not include your `CITATION.cff` file and the `CITATION.cff` file is
 #'   "older" than your `DESCRIPTION` or `inst/CITATION` file.
-#' - You updated your `CITATION.cff` file but did not include it in
-#'   your commit.
+#' - You included your `DESCRIPTION` or `inst/CITATION` file in a commit and
+#'   updated your `CITATION.cff` file but did not include it in your commit.
 #'
 #' # A word of caution
 #'
@@ -51,7 +51,9 @@
 #'
 #' # Removing the Git pre-commit hook
 #'
-#' You can remove the pre-commit hook using `cff_git_hook_remove()`.
+#' You can remove the pre-commit hook using `cff_git_hook_remove()`. This
+#' function deletes the whole `.git/hooks/pre-commit` file, including any other
+#' checks that you may have added to it.
 #'
 #' @seealso
 #' - [usethis::use_git_hook()], which is the underlying function used by

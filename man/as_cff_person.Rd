@@ -27,7 +27,7 @@ An object with classes
 \code{definitions.entity}, as defined in the following guide:
 \href{https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md}{Citation File Format schema guide}.
 Each element of the \code{cff_pers_lst} object has classes
-\code{\link{cff_pers}} and \code{cff}.
+\code{\link{cff_pers}} and \code{cff}. If \code{x} is empty, the result is \code{NULL}.
 }
 \description{
 \code{as_cff_person()} turns an existing list-like \R object into a
@@ -85,7 +85,8 @@ as_cff_person(entity_protect)
 
 \code{as_cff_person()} attempts to extract as much information as possible.
 For \code{character} strings from \code{\link[utils:person]{format.person()}}, the
-email and ORCID are also extracted.
+email, ORCID and any other valid CFF key included in the comment, such as
+\code{website} or \code{affiliation}, are also extracted.
 }
 \examples{
 # Create a person object.

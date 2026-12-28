@@ -117,7 +117,7 @@ library(cffr)
 # For in-development packages.
 cff_write()
 #>
-#> CITATION.cff generated.
+#> ✔ CITATION.cff generated.
 #>
 #> ══ Validating CFF ══════════════════════════════════════════════════════════════
 #> ✔ CITATION.cff is valid.
@@ -574,13 +574,14 @@ Actions** workflow that updates your `CITATION.cff` file in the
 following cases:
 
 - When you publish a new release of the package on **GitHub**.
-- Each time you modify your `DESCRIPTION` or `inst/CITATION` files.
+- Each time you push changes to your `DESCRIPTION` or `inst/CITATION` files to the
+  `main` or `master` branch.
 - When you run the workflow manually.
 
 ``` r
 cff_gha_update()
 
-#> ✔ Installing ./.github/workflows/update-citation-cff.yaml.
+#> ✔ Workflow installed at ./.github/workflows/update-citation-cff.yaml.
 #> ℹ Adding .github to .Rbuildignore.
 ```
 

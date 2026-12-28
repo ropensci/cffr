@@ -6,7 +6,8 @@
 #' repository. The workflow
 #' updates your `CITATION.cff` file when any of these events occur:
 #' - You publish a new release of the package.
-#' - Your `DESCRIPTION` or `inst/CITATION` file is modified.
+#' - You push changes to your `DESCRIPTION` or `inst/CITATION` file to the
+#'   `main` or `master` branch.
 #' - You run the workflow manually.
 #'
 #' @param path Project root directory.
@@ -15,6 +16,9 @@
 #' @inherit cff_git_hook return
 #'
 #' @details
+#' If `path` contains an `.Rbuildignore` file, this function also adds the
+#' pattern `"^\.github$"` to it.
+#'
 #' Workflow triggers can be modified. See
 #' ```{r, echo=FALSE, results='asis'}
 #'

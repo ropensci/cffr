@@ -29,24 +29,26 @@
 #' @returns A [`cff`] object.
 #'
 #' @details
-#' If `x` is a path to a `DESCRIPTION` file or if `inst/CITATION` is not
-#' present in your package, \CRANpkg{cffr} auto-generates a
-#' `preferred-citation` key using the information provided in that file.
+#' The `preferred-citation` key is added only when a `CITATION` file is found.
+#' If `x` is a path to a `DESCRIPTION` file, `cff_create()` looks for
+#' `inst/CITATION` or `CITATION` in the same directory. Otherwise, the result
+#' contains only the information provided in `DESCRIPTION`.
 #'
 #' When `inst/CITATION` is present, every field from the package's
 #' `DESCRIPTION`, including custom fields, is made available to that file
 #' through its `meta` object. If the file cannot be evaluated with those
 #' metadata, `cff_create()` does not retry with metadata from another package.
 #'
-#' When `dependencies = TRUE`, `cff_create()` starts from the first reference
-#' returned by [utils::citation()] for each installed dependency. Citation
-#' fields such as title, abstract, authors and year are preserved. Each
-#' reference is adapted to the CFF software-reference type and enriched with
-#' the dependency scope and version constraint from the source `DESCRIPTION`,
-#' URLs and repository information from the installed dependency's
-#' `DESCRIPTION` and the canonical CRAN DOI only when the dependency is
-#' available from CRAN. A release date, when present, determines the year, with
-#' the citation year retained otherwise.
+#' When `dependencies = TRUE`, `cff_create()` starts from the reference that
+#' [utils::citation()] generates automatically from the `DESCRIPTION` file of
+#' each installed dependency (`auto = TRUE`). The `CITATION` files of the
+#' dependencies are not used. Citation fields such as title, abstract, authors
+#' and year are preserved. Each reference is adapted to the CFF
+#' software-reference type and enriched with the dependency scope and version
+#' constraint from the source `DESCRIPTION`, URLs and repository information
+#' from the installed dependency's `DESCRIPTION` and the canonical CRAN DOI only
+#' when the dependency is available from CRAN. A release date, when present,
+#' determines the year, with the citation year retained otherwise.
 #'
 #' By default, only persons whose role in the `DESCRIPTION` file of the package
 #' is author (`"aut"`) or maintainer (`"cre"`) are considered package authors.
@@ -184,8 +186,8 @@ build_cff_and_paths <- function(
       c(
         "No {.file DESCRIPTION} file found for {.arg x}.",
         "i" = paste(
-          "Supply a package directory, an installed package name,",
-          "or a {.file DESCRIPTION} file."
+          "Supply an installed package name or a {.file DESCRIPTION} file,",
+          "or run the function from a package directory."
         )
       ),
       call = call

@@ -25,6 +25,9 @@
 #'   `definitions.entity` or `definitions.reference`, the object has the
 #'   corresponding subclass.
 #'
+#' The `person`, `bibentry` and `Bibtex` methods return `NULL` when `x` has no
+#' content to convert.
+#'
 #' Learn more about the \CRANpkg{cffr} class system in [cff_class].
 #'
 #' @details
@@ -72,7 +75,7 @@
 #'
 #' a_bib
 #'
-#' as_cff(a_cit)
+#' as_cff(a_bib)
 #'
 as_cff <- function(x, ...) {
   UseMethod("as_cff")

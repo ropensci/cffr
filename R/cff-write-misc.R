@@ -21,8 +21,8 @@
 #' writing a file.
 #'
 #' @details
-#' When `x` is a `cff` object, it is converted to BibTeX using
-#' [toBibtex.cff()].
+#' When `x` is a `cff` object, it is first converted to a `bibentry` object
+#' using [as_bibentry()].
 #'
 #' For security reasons, if the file already exists, the function creates
 #' a backup copy in the same directory.
@@ -69,7 +69,7 @@ cff_write_bib <- function(
   btex <- toBibtex(x)
 
   if (ascii) {
-    # Use base encoding, matching `file()`.
+    # Convert non-ASCII characters to LaTeX.
     btex <- encoded_utf_to_latex(btex)
     class(btex) <- "Bibtex"
   } else {
@@ -126,7 +126,7 @@ cff_coerce_bibentry <- function(x, ...) {
   if (!inherits(x, "bibentry")) {
     cli::cli_abort(
       paste(
-        "{.arg x} must be a {.cls bibentry} object,",
+        "{.arg x} must be a {.cls bibentry} or {.cls cff} object,",
         "not {.obj_type_friendly {x}}."
       ),
       call = error_call

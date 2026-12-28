@@ -321,22 +321,22 @@ toBibtex(minimal_cff)
 #> \}
 
 # For `cff_ref` and `cff_ref_lst`.
-toBibtex(cit)
-#> @Manual\{,
+toBibtex(ref_list)
+#> @Manual\{rcoreteam:2026,
 #>   title = \{R: A Language and Environment for Statistical Computing\},
 #>   author = \{\{R Core Team\}\},
-#>   organization = \{R Foundation for Statistical Computing\},
-#>   address = \{Vienna, Austria\},
 #>   year = \{2026\},
+#>   address = \{Vienna, Austria\},
 #>   doi = \{10.32614/R.manuals\},
 #>   url = \{https://www.R-project.org/\},
+#>   organization = \{R Foundation for Statistical Computing\},
 #> \}
 #> 
-#> @Article\{,
+#> @Article\{ooms:2014,
 #>   title = \{The jsonlite Package: A Practical and Consistent Mapping Between JSON Data and R Objects\},
 #>   author = \{Jeroen Ooms\},
-#>   journal = \{arXiv:1403.2805 [stat.CO]\},
 #>   year = \{2014\},
+#>   journal = \{arXiv:1403.2805 [stat.CO]\},
 #>   url = \{https://arxiv.org/abs/1403.2805\},
 #> \}
 

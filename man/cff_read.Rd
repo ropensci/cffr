@@ -47,6 +47,8 @@ generating the \code{CITATION.cff} file. See \strong{Details}.}
 }
 \value{
 \itemize{
+\item \code{cff_read()} returns the result of the function that corresponds to the
+type of file.
 \item \code{cff_read_cff_citation()} and \code{cff_read_description()} return a
 \code{\link{cff}} object.
 \item \code{cff_read_bib()} returns an object with classes
@@ -128,7 +130,7 @@ from_citation[[1]]
 R Core Team (2026). \emph{Writing R Extensions}.
 \url{https://cran.r-project.org/doc/manuals/r-release/R-exts.html}.
 
-Hernangómez D (2022). "BibTeX and CFF, a potential crosswalk."
+Hernangómez D (2022). "BibTeX and CFF."
 \CRANpkg{cffr} vignette.
 \url{https://docs.ropensci.org/cffr/articles/bibtex-cff.html}.
 }

@@ -31,8 +31,8 @@ following conditions are met:
 \item You included your \code{DESCRIPTION} or \code{inst/CITATION} file in a commit but
 did not include your \code{CITATION.cff} file and the \code{CITATION.cff} file is
 "older" than your \code{DESCRIPTION} or \code{inst/CITATION} file.
-\item You updated your \code{CITATION.cff} file but did not include it in
-your commit.
+\item You included your \code{DESCRIPTION} or \code{inst/CITATION} file in a commit and
+updated your \code{CITATION.cff} file but did not include it in your commit.
 }
 }
 \section{A word of caution}{
@@ -57,7 +57,9 @@ script by selecting that line and sending it to the terminal with:
 }
 
 \section{Removing the Git pre-commit hook}{
-You can remove the pre-commit hook using \code{cff_git_hook_remove()}.
+You can remove the pre-commit hook using \code{cff_git_hook_remove()}. This
+function deletes the whole \code{.git/hooks/pre-commit} file, including any other
+checks that you may have added to it.
 }
 
 \examples{

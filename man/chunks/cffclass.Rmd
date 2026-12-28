@@ -177,7 +177,7 @@ as.person(two_persons)
 toBibtex(minimal_cff)
 
 # For `cff_ref` and `cff_ref_lst`.
-toBibtex(cit)
+toBibtex(ref_list)
 
 # For `cff_pers` and `cff_pers_lst`.
 toBibtex(two_persons)

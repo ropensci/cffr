@@ -5,7 +5,7 @@
     Condition
       Error in `cff_create()`:
       ! No 'DESCRIPTION' file found for `x`.
-      i Supply a package directory, an installed package name, or a 'DESCRIPTION' file.
+      i Supply an installed package name or a 'DESCRIPTION' file, or run the function from a package directory.
 
 # cff_create reads the package in the working directory
 

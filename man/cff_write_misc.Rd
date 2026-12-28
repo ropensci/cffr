@@ -41,7 +41,8 @@ characters only.}
     \item{\code{what}}{Fields to extract from a full \code{cff} object. It can be:
 \itemize{
 \item \code{preferred}: Create a single entry with the main citation information
-of the package (key \code{preferred-citation}).
+of the package (key \code{preferred-citation}). If this key is missing, the
+entry is generated from the main metadata of \code{x}.
 \item \code{references}: Extract all entries of the \code{references} key.
 \item \code{all}: Extract both the \code{preferred-citation} and \code{references} keys.
 }
@@ -62,8 +63,8 @@ Section 1.9 of \emph{Writing R Extensions} (R Core Team 2026).
 }
 }
 \details{
-When \code{x} is a \code{cff} object, it is converted to BibTeX using
-\code{\link[=toBibtex.cff]{toBibtex.cff()}}.
+When \code{x} is a \code{cff} object, it is first converted to a \code{bibentry} object
+using \code{\link[=as_bibentry]{as_bibentry()}}.
 
 For security reasons, if the file already exists, the function creates
 a backup copy in the same directory.

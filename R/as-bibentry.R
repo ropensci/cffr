@@ -18,11 +18,13 @@
 #'   - A path to a `CITATION.cff` file (`"CITATION.cff"`).
 #'   - The name of an installed package (`"jsonlite"`).
 #'   - A path to a `DESCRIPTION` file (`"DESCRIPTION"`).
+#'   - A named list with the arguments of [utils::bibentry()].
 #' @param ... Additional arguments passed to or from methods.
 #'
 #' @param what Fields to extract from a full `cff` object. It can be:
 #'   - `preferred`: Create a single entry with the main citation information
-#'     of the package (key `preferred-citation`).
+#'     of the package (key `preferred-citation`). If this key is missing, the
+#'     entry is generated from the main metadata of `x`.
 #'   - `references`: Extract all entries of the `references` key.
 #'   - `all`: Extract both the `preferred-citation` and `references` keys.
 #'
@@ -49,7 +51,7 @@
 #' "Ruby CFF Library." \doi{10.5281/zenodo.7294987}.
 #' <https://github.com/citation-file-format/ruby-cff>.
 #'
-#' Hernangómez D (2022). "BibTeX and CFF, a potential crosswalk."
+#' Hernangómez D (2022). "BibTeX and CFF."
 #' \CRANpkg{cffr} vignette.
 #' <https://docs.ropensci.org/cffr/articles/bibtex-cff.html>.
 #'

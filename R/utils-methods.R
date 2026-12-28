@@ -7,13 +7,13 @@ make_r_person <- function(x) {
   # Prepare the list.
   x <- unclass(x)
 
-  # Family is a special key.
+  # Entities are a special case.
   # R Core uses `given` for entities, so cffr follows that pattern.
   # See `citation()`.
   is_entity <- any(grepl("^name$", names(x)))
   if (is_entity) {
     given <- clean_str(x[["name"]])
-    # Add extra protection.
+    # Entities do not have a family name.
     family <- NULL
   } else {
     given <- clean_str(x[["given-names"]])

@@ -27,6 +27,8 @@ write_citation(
 
 \item{ascii}{A logical value. If \code{TRUE}, write entries using ASCII
 characters only.}
+
+\item{...}{Additional arguments passed on to \code{\link[=cff_write_citation]{cff_write_citation()}}.}
 }
 \value{
 Invisibly returns \code{NULL}. This function is called for its side effect of

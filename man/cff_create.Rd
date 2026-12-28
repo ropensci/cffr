@@ -51,24 +51,26 @@ This function performs most metadata extraction and conversion in
 \CRANpkg{cffr}.
 }
 \details{
-If \code{x} is a path to a \code{DESCRIPTION} file or if \code{inst/CITATION} is not
-present in your package, \CRANpkg{cffr} auto-generates a
-\code{preferred-citation} key using the information provided in that file.
+The \code{preferred-citation} key is added only when a \code{CITATION} file is found.
+If \code{x} is a path to a \code{DESCRIPTION} file, \code{cff_create()} looks for
+\code{inst/CITATION} or \code{CITATION} in the same directory. Otherwise, the result
+contains only the information provided in \code{DESCRIPTION}.
 
 When \code{inst/CITATION} is present, every field from the package's
 \code{DESCRIPTION}, including custom fields, is made available to that file
 through its \code{meta} object. If the file cannot be evaluated with those
 metadata, \code{cff_create()} does not retry with metadata from another package.
 
-When \code{dependencies = TRUE}, \code{cff_create()} starts from the first reference
-returned by \code{\link[utils:citation]{utils::citation()}} for each installed dependency. Citation
-fields such as title, abstract, authors and year are preserved. Each
-reference is adapted to the CFF software-reference type and enriched with
-the dependency scope and version constraint from the source \code{DESCRIPTION},
-URLs and repository information from the installed dependency's
-\code{DESCRIPTION} and the canonical CRAN DOI only when the dependency is
-available from CRAN. A release date, when present, determines the year, with
-the citation year retained otherwise.
+When \code{dependencies = TRUE}, \code{cff_create()} starts from the reference that
+\code{\link[utils:citation]{utils::citation()}} generates automatically from the \code{DESCRIPTION} file of
+each installed dependency (\code{auto = TRUE}). The \code{CITATION} files of the
+dependencies are not used. Citation fields such as title, abstract, authors
+and year are preserved. Each reference is adapted to the CFF
+software-reference type and enriched with the dependency scope and version
+constraint from the source \code{DESCRIPTION}, URLs and repository information
+from the installed dependency's \code{DESCRIPTION} and the canonical CRAN DOI only
+when the dependency is available from CRAN. A release date, when present,
+determines the year, with the citation year retained otherwise.
 
 By default, only persons whose role in the \code{DESCRIPTION} file of the package
 is author (\code{"aut"}) or maintainer (\code{"cre"}) are considered package authors.

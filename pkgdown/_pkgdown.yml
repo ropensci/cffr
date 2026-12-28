@@ -51,7 +51,7 @@ reference:
   - -cff_read
 
 - title: Inspect CFF schema values
-  desc: List valid keys, licenses, versions and source types.
+  desc: List valid keys, licenses and definition fields.
 - contents:
   - has_concept("schemas")
 

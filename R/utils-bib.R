@@ -52,7 +52,7 @@ guess_bibtype <- function(x) {
   }
 
   # Try to guess incollection ----
-  # Hint: it is misc with collection-title and publisher.
+  # Hint: it is misc with collection-title.
   if ((init_guess == "misc") && (!is.null(clean_str(x$`collection-title`)))) {
     return("incollection")
   }
@@ -161,7 +161,7 @@ make_bibkey <- function(tobibentry) {
     # Reduce length to 15 characters maximum.
     r <- substr(r, 0, 15)
   } else {
-    # Use the first name or surname and et_all if there are additional authors.
+    # Use the first author and append `_etall` if there are additional authors.
     # Bear in mind that institutions have only given names.
 
     nauths <- length(init_aut)

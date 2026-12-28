@@ -19,7 +19,7 @@
 - `cff_create()` now trims `X-schema.org-keywords` values, removes empty and duplicate values and preserves a single value as a one-item CFF keyword array.
 - `cff_read_cff_citation()` now preserves YAML sequences with one element, including `keywords`, while retaining invalid scalar values for CFF validation.
 - `cff_read_citation()` now makes every field supplied in `meta`, including custom `DESCRIPTION` fields, available to `CITATION` files and no longer retries with metadata from the **base** package when reading fails (#114).
-- `cff_read_description()` now preserves characters in legacy non-UTF-8 `DESCRIPTION` files with R 4.7, including metadata used to read citations.
+- `cff_read_description()` now preserves characters in legacy non-UTF-8 `DESCRIPTION` files with **R** 4.7, including metadata used to read citations.
 
 # cffr 1.4.2
 
@@ -55,7 +55,7 @@
 
 # cffr 1.2.0
 
-- `cff_write()` gains a new `r_citation` argument. When it is set to `TRUE`, an **R** citation file (`inst/CITATION`) is generated or updated with the information from the generated `CITATION.cff` file. **No backup copy is created**. For more control, use `cff_write_citation()` (#79).
+- `cff_write()` gains a new `r_citation` argument. When it is set to `TRUE`, an **R** citation file (`inst/CITATION`) is created or replaced with the information from the generated `CITATION.cff` file. **No backup copy is created**. For more control, use `cff_write_citation()` (#79).
 - `repository-code` now also recognizes [**Codeberg**](https://codeberg.org/) as a valid repository (#88).
 - `repository-code` recognizes repositories regardless of casing. Lowercase is still recommended as a good practice for **R** developers.
 
@@ -103,12 +103,12 @@ extends the capabilities of the package.
 - `as_cff()` is a new S3 generic that replaces `as.cff()` and coerces **R** objects to `cff` class format. Current methods provided are:
   - `as_cff.Bibtex()`.
   - `as_cff.bibentry()`, replacing `cff_parse_citation()`.
-  - `as_cff.person()`, similar to `as_cff_person()` but only for `person` objects. We recommend using `as_cff_person()` since it can also coerce strings representing authors in **BibTeX** markup (`"{von Neumen}, James"`), which cannot be captured properly through methods.
+  - `as_cff.person()`, similar to `as_cff_person()` but only for `person` objects. We recommend using `as_cff_person()` since it can also coerce strings representing authors in **BibTeX** markup (`"{von Neumann}, James"`), which cannot be captured properly through methods.
 - `as_bibentry()` is a new method for a variety of classes (`character`, `list`, `NULL` and classes defined by **cffr**).
 - `as_cff_person()` is a new method.
 - The following **base** and **utils** package methods now support the `cff` class:
   - `as.data.frame.cff()`.
-  - `as.person()`, although **only** for `definitions.person` or `definitions.entity`, such as `authors`, `contacts`, `editors` or `publisher`.
+  - `as.person()`, although **only** for `definitions.person` or `definitions.entity`, such as `authors`, `contact`, `editors` or `publisher`.
   - `head.cff()`, `tail.cff()`.
   - `toBibtex.cff()`.
 
@@ -161,7 +161,7 @@ warns when used, providing advice on the replacement function.
 
 - The message interface now uses [**cli**](https://cli.r-lib.org/).
 
-- The invisible result of `cff_validate()` now includes the summary of errors (if any) as an attribute named `"error"`, as `jsonvalidate::json_validate()` does when `verbose = TRUE`:
+- The invisible result of `cff_validate()` now includes the summary of errors (if any) as an attribute named `"errors"`, as `jsonvalidate::json_validate()` does when `verbose = TRUE`:
 
   > Be verbose? If `TRUE`, then an attribute `"errors"` will list validation
   > failures as a data frame.

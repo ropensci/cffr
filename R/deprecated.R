@@ -129,6 +129,7 @@ cff_from_bibtex <- function(x, encoding = "UTF-8", ...) {
 #' [cff_write_citation()].
 #'
 #' @inheritParams cff_write_bib
+#' @param ... Additional arguments passed on to [cff_write_citation()].
 #'
 #' @returns
 #' Invisibly returns `NULL`. This function is called for its side effect of

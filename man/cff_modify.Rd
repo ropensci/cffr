@@ -22,9 +22,9 @@ Add new keys to a \code{\link{cff}} object or modify existing ones.
 \details{
 Keys provided in \code{...} override the corresponding key in \code{x}.
 
-You can add additional keys not detected by \code{\link[=cff_create]{cff_create()}} using
-the \code{keys} argument. A list of valid keys can be retrieved with
-\code{\link[=cff_schema_keys]{cff_schema_keys()}}. See the following guide for additional details:
+You can also add keys not detected by \code{\link[=cff_create]{cff_create()}}. A list of valid keys
+can be retrieved with \code{\link[=cff_schema_keys]{cff_schema_keys()}}. See the following guide for
+additional details:
 \href{https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md}{Citation File Format schema guide}.
 }
 \examples{
@@ -47,7 +47,8 @@ cff_validate(x_mod)
 
 }
 \seealso{
-This function is a wrapper of \code{\link[utils:modifyList]{utils::modifyList()}}.
+\code{\link[utils:modifyList]{utils::modifyList()}}, which is the underlying function. Unlike
+\code{modifyList()}, \code{cff_modify()} replaces nested lists instead of merging them.
 
 Core \CRANpkg{cffr} workflow:
 \code{\link[=cff]{cff()}},

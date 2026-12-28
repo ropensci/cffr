@@ -12,14 +12,15 @@
 #' @details
 #' Keys provided in `...` override the corresponding key in `x`.
 #'
-#' You can add additional keys not detected by [cff_create()] using
-#' the `keys` argument. A list of valid keys can be retrieved with
-#' [cff_schema_keys()]. See the following guide for additional details:
+#' You can also add keys not detected by [cff_create()]. A list of valid keys
+#' can be retrieved with [cff_schema_keys()]. See the following guide for
+#' additional details:
 #' ```{r child = "man/chunks/schema-guide.Rmd"}
 #' ```
 #'
 #' @seealso
-#' This function is a wrapper of [utils::modifyList()].
+#' [utils::modifyList()], which is the underlying function. Unlike
+#' `modifyList()`, `cff_modify()` replaces nested lists instead of merging them.
 #'
 #' @family core
 #' @export

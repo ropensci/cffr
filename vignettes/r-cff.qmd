@@ -107,7 +107,7 @@ Back to @tbl-summary.
 
 ### authors
 
-This key is coerced from the `"Authors"` or `"Authors@R"` field of the
+This key is coerced from the `"Author"` or `"Authors@R"` field of the
 `DESCRIPTION` file. By default, persons with the role `"aut"` or `"cre"` are
 considered, but this can be modified with the `authors_roles` argument.
 
@@ -133,11 +133,12 @@ Back to @tbl-summary.
 
 ### cff-version
 
-Set this key with the `cff_version` argument of `cff_create()` or `cff_write()`:
+Set this key with the `cff_version` argument of `cff_create()` or `cff_write()`.
+Note that `cff_validate()` only accepts version `1.2.0`:
 
 ```{r}
 #| label: cffversion
-cff_objv110 <- cff_create("jsonlite", cff_version = "v1.1.0")
+cff_objv110 <- cff_create("jsonlite", cff_version = "1.1.0")
 
 cat(cff_objv110$`cff-version`)
 ```
@@ -167,7 +168,7 @@ Back to @tbl-summary.
 
 ### contact
 
-This key is coerced from the `"Authors"` or `"Authors@R"` field of the
+This key is coerced from the `"Author"` or `"Authors@R"` field of the
 `DESCRIPTION` file. Only persons with the role `"cre"` (that is, maintainers)
 are considered.
 
@@ -255,9 +256,8 @@ This key contains the available package identifiers:
 
 - From `DESCRIPTION` metadata, it includes all the URLs not included in
   [url](#url) or [repository-code](#repository-code).
-- From the `CITATION` file, it includes all the DOIs not included in [doi](#doi)
-  and the identifiers (if any) not included in the `"identifiers"` key of
-  [preferred-citation](#preferred-citation).
+- From the `CITATION` file, it includes the additional DOIs and URLs, which are
+  those in the `identifiers` key of [preferred-citation](#preferred-citation).
 - If the package is on **CRAN** and it has a `CITATION` file providing a DOI,
   the DOI provided by **CRAN** is added as well.
 
@@ -588,7 +588,8 @@ Back to @tbl-summary.
 
 This key is extracted from the `"BugReports"` or `"URL"` fields in the
 `DESCRIPTION` file. It corresponds to the first URL that is different from
-[repository-code](#repository-code).
+[repository-code](#repository-code). If there is no other URL, the value of
+[repository-code](#repository-code) is used.
 
 ```{r}
 #| label: url

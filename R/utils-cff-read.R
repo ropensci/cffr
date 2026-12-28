@@ -244,7 +244,7 @@ desc_repository_domains <- function() {
 }
 
 desc_primary_url <- function(remaining, repository_code) {
-  # The second URL is considered for URL arbitrarily.
+  # Use the first remaining URL. If there is none, use the repository URL.
   if (isTRUE(length(remaining) > 0)) {
     return(list(url = clean_str(remaining[1]), remaining = remaining[-1]))
   }
@@ -316,7 +316,7 @@ fetch_gh_topics <- function(
     on.exit(unlink(tmpfile), add = TRUE)
   }
 
-  # Check whether GH_TOKEN is set in Renviron.
+  # Check whether GITHUB_TOKEN or GITHUB_PAT is set.
   # Tests can quickly reach the GitHub API limit without authentication.
   # Authenticate to increase the limit.
   # Try to get a stored token.
@@ -325,7 +325,7 @@ fetch_gh_topics <- function(
 
   ghtoken <- paste("token", token)
 
-  # Try with GITHUB_TOKEN.
+  # Try with the token.
   res <- tryCatch(
     downloader(
       api_url,

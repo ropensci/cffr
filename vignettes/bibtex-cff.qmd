@@ -153,8 +153,8 @@ fields are marked with **x** and optional fields with **o**.
 #| echo: false
 #| tbl-cap: BibTeX entries
 #| tbl-subcap:
-#|   - "BibTeX: required fields by entry"
-#|   - "BibTeX: required fields by entry (cont.)"
+#|   - "BibTeX: required and optional fields by entry"
+#|   - "BibTeX: required and optional fields by entry (cont.)"
 #|
 df_table <- table_master[table_master$table == "entry_fields", -1]
 
@@ -311,12 +311,18 @@ inline code formatting (for example, `book` and `edition`) is used for CFF keys.
 |:---|:---|:---|:---|
 | **\@article** | `type: article` | direct | \- |
 | **\@book** | `type: book` | direct | \- |
+| **\@booklet** | `type: pamphlet` | transform | \- |
+| **\@conference** | `type: conference-paper` | transform | Same mapping as **\@inproceedings** |
 | **\@inbook** | `type: book` | transform | Distinguished from **\@book** by `section` and/or `start`/`end` |
 | **\@incollection** | `type: generic` | heuristic | `collection-title` preserves the containing work |
+| **\@inproceedings** | `type: conference-paper` | transform | \- |
 | **\@manual** | `type: manual` | direct | \- |
+| **\@mastersthesis** | `type: thesis` | transform | The thesis subtype is stored in `thesis-type` |
 | **\@misc** | `type: generic` | heuristic | `generic` is used as a fallback when no more specific CFF type applies. |
-| **\@phdthesis** | `type: thesis` | transform | The specific thesis subtype (e.g., master's vs PhD) may be lost when mapping from BibTeX to CFF. |
+| **\@phdthesis** | `type: thesis` | transform | The thesis subtype is stored in `thesis-type` |
+| **\@proceedings** | `type: proceedings` | direct | \- |
 | **\@techreport** | `type: report` | transform | \- |
+| **\@unpublished** | `type: unpublished` | direct | \- |
 | **other** | `type: generic` | heuristic | Default fallback |
 
 : BibTeX entries and CFF key `type` mapping
@@ -371,7 +377,7 @@ inline code formatting (for example, `book` and `edition`) is used for CFF keys.
 |:---------------------|:------------------|:-------------|:---------------------|
 | `preferred-citation` | \-                | enrichment   | CFF-specific concept |
 | `references`         | \-                | enrichment   | Not representable    |
-| `type: software`     | \-                | unsupported  | No BibTeX equivalent |
+| `type: software`     | **\@misc**       | heuristic    | Default fallback     |
 | `identifiers`        | partial           | transform    | Only DOI/URL mapped  |
 
 : CFF keys with no BibTeX equivalence
@@ -521,8 +527,9 @@ We provide more detail on some of the mappings presented in the table above:
   and in the other cases it corresponds to **series**. As a consequence,
   **series** information is lost for **\@incollection** and **\@inproceedings**,
   but in those cases it is an optional field.
-- When mapping from CFF to **BibTeX**, we propose to use `date-published` as a
-  fallback for extracting **month** and **year** fields.
+- When mapping from CFF to **BibTeX**, we propose to use `date-published` and,
+  if it is missing, `date-released` as a fallback for extracting **month** and
+  **year** fields.
 - When mapping **BibLaTeX** **date** to CFF, complete dates populate
   `date-published`, while `YYYY` and `YYYY-MM` values populate the available
   **year** and **month** fields without inventing a day. Date values that cannot

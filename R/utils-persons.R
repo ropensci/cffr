@@ -72,7 +72,7 @@ bibtex_pers_first_von_last <- function(x) {
   # A family name should always be provided.
   family <- parts[length(parts)]
 
-  # Check whether the remaining parts mix casing styles.
+  # Check whether the remaining parts share the same casing.
   upper <- is_upper[setdiff(names(is_upper), family)]
   mix <- (length(unique(upper)) == 1)
 
@@ -293,12 +293,12 @@ extract_person_comments45 <- function(person) {
     person <- format(person)
   }
   last <- substr(person, nchar(person), nchar(person))
-  # Check for another `)`.
+  # Locate the first `(`.
   start_comment <- min(regexpr("(", person, fixed = TRUE))
 
   has_comment <- all(last == ")", start_comment > 5)
 
-  # If it does not have a comment, convert to person.
+  # Split the comment from the person when present.
   if (has_comment) {
     # Split and convert.
     the_person <- substr(person, 1, start_comment - 1)

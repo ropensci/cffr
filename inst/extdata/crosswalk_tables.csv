@@ -44,7 +44,7 @@
 "entry_cff2bib","`report`","**\@techreport**",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "entry_cff2bib","`thesis`","**\@mastersthesis**,  **\@phdthesis**","Using `thesis-type`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "entry_cff2bib","`unpublished`","**\@unpublished**",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-"entry_cff2bib","`generic`","**\@misc**, **\@incollection**","**\@incollection** is a `generic` with `year,publisher,collection-title`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"entry_cff2bib","`generic`","**\@misc**, **\@incollection**","**\@incollection** is a `generic` with `collection-title`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "entry_cff2bib","\<`any other value`\>","**\@misc**",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "fields_bib2cff","**address**","Several possibilities","In **BibTeX** it may be the address of a **publisher, conference, organization, institution** or **school**.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "fields_bib2cff","**annote**","Not clear, won't be mapped",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
@@ -65,7 +65,7 @@
 "fields_bib2cff","**publisher**","`publisher`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "fields_bib2cff","**series**","`collection-title` if no **booktitle**",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "fields_bib2cff","**title**","`title`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-"fields_bib2cff","**type**","Won't be mapped","This is a special key in `CFF` resembling the **BibteX** entry.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"fields_bib2cff","**type**","Won't be mapped","This is a special key in `CFF` resembling the **BibTeX** entry.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "fields_bib2cff","**volume**","`volume`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "fields_bib2cff","**year**","`year`","Fallback: information in `date-published`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "fields_biblatex2cff","**abstract**","`abstract`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
@@ -173,12 +173,12 @@
 "model_misc","**year**","`year`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_misc","**note**","`notes`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**\@proceedings**","`type: proceedings`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-"model_proceedings","**title** (required)","`title` and `conference`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"model_proceedings","**title** (required)","`title`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**year** (required)","`year`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**editor**","`editors`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**volume**","`volume`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**number**","`issue`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-"model_proceedings","**series**","`collection-title`","Additionally `collection-type` would be populated as ""proceedings""",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"model_proceedings","**series**","`collection-title` and `conference`","Additionally `collection-type` would be populated as ""proceedings""",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**address**","`address` property of `conference`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**month**","`month`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "model_proceedings","**organization**","`institution`",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA

@@ -25,6 +25,8 @@
 #' @inheritParams cff_create
 #'
 #' @returns
+#' - `cff_read()` returns the result of the function that corresponds to the
+#'   type of file.
 #' - `cff_read_cff_citation()` and `cff_read_description()` return a
 #'   [`cff`] object.
 #' - `cff_read_bib()` returns an object with classes
@@ -56,7 +58,7 @@
 #' R Core Team (2026). *Writing R Extensions*.
 #' <https://cran.r-project.org/doc/manuals/r-release/R-exts.html>.
 #'
-#' Hernangómez D (2022). "BibTeX and CFF, a potential crosswalk."
+#' Hernangómez D (2022). "BibTeX and CFF."
 #' \CRANpkg{cffr} vignette.
 #' <https://docs.ropensci.org/cffr/articles/bibtex-cff.html>.
 #'
@@ -269,7 +271,7 @@ cff_read_bib <- function(path, encoding = "UTF-8", ...) {
   }
   # nocov end
 
-  # Read from tempfile.
+  # Read the BibTeX file.
   read_bib <- bibtex::read.bib(file = path, encoding = encoding, ...)
 
   tocff <- as_cff(read_bib)
@@ -288,12 +290,11 @@ cff_safe_read_citation <- function(desc_path, cit_path) {
   meta <- clean_package_meta(meta)
 
   the_cit <- try(utils::readCitationFile(cit_path, meta = meta), silent = TRUE)
-  # Try to read the citation.
+  # Return `NULL` when the citation cannot be read.
   if (inherits(the_cit, "try-error")) {
     return(NULL)
   }
 
-  # Keep names for downstream conversion.
   tocff <- as_cff(the_cit)
   tocff
 }

@@ -22,11 +22,15 @@ repository. The workflow
 updates your \code{CITATION.cff} file when any of these events occur:
 \itemize{
 \item You publish a new release of the package.
-\item Your \code{DESCRIPTION} or \code{inst/CITATION} file is modified.
+\item You push changes to your \code{DESCRIPTION} or \code{inst/CITATION} file to the
+\code{main} or \code{master} branch.
 \item You run the workflow manually.
 }
 }
 \details{
+If \code{path} contains an \code{.Rbuildignore} file, this function also adds the
+pattern \code{"^\\.github$"} to it.
+
 Workflow triggers can be modified. See \href{https://docs.github.com/en/actions/learn-github-actions/events-that-trigger-workflows}{Events that trigger workflows}.
 }
 \examples{

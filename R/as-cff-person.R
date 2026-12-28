@@ -28,7 +28,7 @@
 #' ```{r child = "man/chunks/schema-guide.Rmd"}
 #' ```
 #' Each element of the `cff_pers_lst` object has classes
-#' [`cff_pers`] and `cff`.
+#' [`cff_pers`] and `cff`. If `x` is empty, the result is `NULL`.
 #'
 #' @details
 #' `as_cff_person()` recognizes whether the input should be converted with the
@@ -54,7 +54,8 @@
 #' ```
 #' `as_cff_person()` attempts to extract as much information as possible.
 #' For `character` strings from [`format.person()`][utils::person()], the
-#' email and ORCID are also extracted.
+#' email, ORCID and any other valid CFF key included in the comment, such as
+#' `website` or `affiliation`, are also extracted.
 #'
 #' @references
 #' Patashnik O (1988). "BIBTEXing."
@@ -141,7 +142,7 @@ as_cff_person <- function(x, ...) {
 #' @export
 #' @encoding UTF-8
 as_cff_person.default <- function(x, ...) {
-  # Check whether this is protected.
+  # Keep the braces of `Bibtex` objects, since `clean_str()` removes them.
   if (!inherits(x, "Bibtex")) {
     x <- clean_str(x)
   }
@@ -256,7 +257,7 @@ create_person_from_txt <- function(as_bib_text) {
   # Extract comments using R patterns.
   # Locate comments with the default format.person() pattern.
   # 'first last [role] <e@mail> (comment)
-  # Protect this if inside brackets.
+  # Protect this if inside braces.
   comments_pattern <- "<|>|\\(|\\)|\\[|\\]"
 
   protected <- gsub(
@@ -308,7 +309,7 @@ create_person_from_txt <- function(as_bib_text) {
   # B. von Family, Given
   # C. von Family, Junior, Given
 
-  # Protect commas inside brackets to avoid counting errors.
+  # Protect commas inside braces to avoid counting errors.
   protected <- gsub(",(?![^\\}]*(\\{|$))", "@comma@", person_only, perl = TRUE)
 
   commas <- as.character(lengths(regmatches(
@@ -325,7 +326,7 @@ create_person_from_txt <- function(as_bib_text) {
     "1" = bibtex_pers_von_last_first(person_only),
     # Case C.
     "2" = bibtex_pers_von_last_first_jr(person_only),
-    # Empty.
+    # Default: use the entire string.
     list(family = paste(person_only, collapse = " "))
   )
 
