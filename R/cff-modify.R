@@ -2,13 +2,6 @@
 #'
 #' Add new keys to a [`cff`] object or modify existing ones.
 #'
-#' @param x A [`cff`] object.
-#' @param ... Named arguments used to modify `x`. See also the `...`
-#'   argument in [cff()].
-#'
-#' @returns
-#' A [`cff`] object.
-#'
 #' @details
 #' Keys provided in `...` override the corresponding key in `x`.
 #'
@@ -18,13 +11,21 @@
 #' ```{r child = "man/chunks/schema-guide.Rmd"}
 #' ```
 #'
+#' @param x A [`cff`] object.
+#' @param ... Named arguments used to modify `x`. See also the `...`
+#'   argument in [cff()].
+#'
+#' @returns
+#' A [`cff`] object.
+#'
 #' @seealso
 #' [utils::modifyList()], which is the underlying function. Unlike
 #' `modifyList()`, `cff_modify()` replaces nested lists instead of merging them.
 #'
 #' @family core
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' x <- cff()
 #' x

@@ -3,16 +3,6 @@
 #' A class and utility methods for reading, creating and storing CFF
 #' information. See [cff_class] to learn more about `cff` objects.
 #'
-#' @param path `r lifecycle::badge("deprecated")` `path` is no longer supported,
-#'   use [cff_read_cff_citation()] instead.
-#' @param ... Named arguments used to create a [`cff`] object. If no
-#'   arguments are supplied (the default behavior), a minimal valid `cff`
-#'   object is created.
-#'
-#' @returns
-#' A [`cff`] object. Under the hood, a `cff` object is a regular [base::list()]
-#' object with a special [`print`][print.cff()] method.
-#'
 #' @details
 #' `cff()` converts `_` in the argument name to `-`. For example,
 #' `cff_version = "1.2.0"` is converted to `cff-version = "1.2.0"`.
@@ -26,11 +16,23 @@
 #'
 #' ```
 #'
+#' @param path `r lifecycle::badge("deprecated")` `path` is no longer supported,
+#'   use [cff_read_cff_citation()] instead.
+#' @param ... Named arguments used to create a [`cff`] object. If no
+#'   arguments are supplied (the default behavior), a minimal valid `cff`
+#'   object is created.
+#'
+#' @returns
+#' A [`cff`] object. Under the hood, a `cff` object is a regular [base::list()]
+#' object with a special [`print`][print.cff()] method.
+#'
 #' @family core
 #' @rdname cff
 #' @name cff
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Blank `cff` object.
 #' cff()

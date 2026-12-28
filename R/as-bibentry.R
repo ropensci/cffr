@@ -9,6 +9,16 @@
 #' With [`toBibtex()`][toBibtex.cff()], you can convert [`cff`] objects to
 #' BibTeX markup on the fly. See **Examples**.
 #'
+#' @details
+#' An \R `bibentry` object is the representation of a BibTeX entry. These
+#' objects can be converted to BibTeX markup with [utils::toBibtex()], which
+#' creates an object of class `Bibtex` that can be printed and exported as a
+#' valid BibTeX entry.
+#'
+#' `as_bibentry()` tries to map the information of the source `x` into a [`cff`]
+#' object and maps the metadata to BibTeX as described in
+#' `vignette("bibtex-cff", package = "cffr")`.
+#'
 #' @param x The source used to generate the `bibentry` object with
 #'   \CRANpkg{cffr}. It can be:
 #'   - A missing or `NULL` value, which retrieves the `DESCRIPTION` file from
@@ -32,16 +42,6 @@
 #'
 #' @returns
 #' A [`bibentry`][utils::bibentry] object with one or more entries.
-#'
-#' @details
-#' An \R `bibentry` object is the representation of a BibTeX entry. These
-#' objects can be converted to BibTeX markup with [utils::toBibtex()], which
-#' creates an object of class `Bibtex` that can be printed and exported as a
-#' valid BibTeX entry.
-#'
-#' `as_bibentry()` tries to map the information of the source `x` into a [`cff`]
-#' object and maps the metadata to BibTeX as described in
-#' `vignette("bibtex-cff", package = "cffr")`.
 #'
 #' @references
 #' Patashnik O (1988). "BIBTEXing."
@@ -69,8 +69,10 @@
 #' @rdname as_bibentry
 #' @name as_bibentry
 #' @order 1
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' # From a `cff` object ----
@@ -117,8 +119,9 @@ as_bibentry <- function(x, ...) {
 
 #' @rdname as_bibentry
 #' @order 2
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_bibentry.default <- function(x, ...) {
   dot_list <- list(...)
   as_bibentry(dot_list)
@@ -126,8 +129,9 @@ as_bibentry.default <- function(x, ...) {
 
 #' @rdname as_bibentry
 #' @order 3
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_bibentry.character <- function(
   x,
   ...,
@@ -170,16 +174,18 @@ as_bibentry.character <- function(
 
 #' @rdname as_bibentry
 #' @order 4
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_bibentry.NULL <- function(x, ...) {
   as_bibentry(cff_create(), ...)
 }
 
 #' @rdname as_bibentry
 #' @order 5
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_bibentry.list <- function(x, ...) {
   ## Convert and catch errors ----
   bib <- try(do.call(bibentry, x), silent = TRUE)
@@ -205,8 +211,9 @@ as_bibentry.list <- function(x, ...) {
 
 #' @rdname as_bibentry
 #' @order 6
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_bibentry.cff <- function(
   x,
   ...,
@@ -253,8 +260,9 @@ as_bibentry.cff <- function(
 
 #' @rdname as_bibentry
 #' @order 7
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_bibentry.cff_ref_lst <- function(x, ...) {
   ref <- lapply(x, function(y) {
     # Reclassify to dispatch the method.
@@ -266,8 +274,9 @@ as_bibentry.cff_ref_lst <- function(x, ...) {
 
 #' @rdname as_bibentry
 #' @order 8
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_bibentry.cff_ref <- function(x, ...) {
   # Relist to `cff` for dispatching methods on persons.
   x <- as_cff(x)

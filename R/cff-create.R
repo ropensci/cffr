@@ -8,26 +8,6 @@
 #' This function performs most metadata extraction and conversion in
 #' \CRANpkg{cffr}.
 #'
-#' @param x The source used to generate the [`cff`] object. It can be:
-#'   - A missing value, which retrieves the `DESCRIPTION` file from your
-#'     in-development \R package.
-#'   - An existing [`cff`] object.
-#'   - The name of an installed package (`"jsonlite"`).
-#'   - A path to a `DESCRIPTION` file (`"./DESCRIPTION"`).
-#'
-#' @param keys A list of additional keys to add to the [`cff`] object. See
-#'   [cff_modify()].
-#' @param cff_version The Citation File Format schema version used for the
-#'   generated metadata.
-#' @param gh_keywords A logical value. If `TRUE` and the package is hosted on
-#'   GitHub, add the repository topics as keywords.
-#' @param dependencies A logical value. If `TRUE`, add installed package
-#'   dependencies to the `references` CFF key. See **Details**.
-#' @param authors_roles Roles to be considered as authors of the package when
-#'   generating the `CITATION.cff` file. See **Details**.
-#'
-#' @returns A [`cff`] object.
-#'
 #' @details
 #' The `preferred-citation` key is added only when a `CITATION` file is found.
 #' If `x` is a path to a `DESCRIPTION` file, `cff_create()` looks for
@@ -56,6 +36,26 @@
 #' **Details** on [utils::person()] for additional information about person
 #' roles.
 #'
+#' @param x The source used to generate the [`cff`] object. It can be:
+#'   - A missing value, which retrieves the `DESCRIPTION` file from your
+#'     in-development \R package.
+#'   - An existing [`cff`] object.
+#'   - The name of an installed package (`"jsonlite"`).
+#'   - A path to a `DESCRIPTION` file (`"./DESCRIPTION"`).
+#'
+#' @param keys A list of additional keys to add to the [`cff`] object. See
+#'   [cff_modify()].
+#' @param cff_version The Citation File Format schema version used for the
+#'   generated metadata.
+#' @param gh_keywords A logical value. If `TRUE` and the package is hosted on
+#'   GitHub, add the repository topics as keywords.
+#' @param dependencies A logical value. If `TRUE`, add installed package
+#'   dependencies to the `references` CFF key. See **Details**.
+#' @param authors_roles Roles to be considered as authors of the package when
+#'   generating the `CITATION.cff` file. See **Details**.
+#'
+#' @returns A [`cff`] object.
+#'
 #' @seealso
 #' ```{r child = "man/chunks/schema-guide.Rmd"}
 #' ```
@@ -66,8 +66,9 @@
 #'   metadata of a package is mapped to produce a `cff` object.
 #'
 #' @family core
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' # Installed package.

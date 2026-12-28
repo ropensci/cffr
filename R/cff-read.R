@@ -15,6 +15,21 @@
 #' - [cff_read_bib()], which requires \CRANpkg{bibtex} (>= 0.5.0) and uses
 #'   [bibtex::read.bib()].
 #'
+#' @details
+#' For details of `cff_read_description()`, see [cff_create()].
+#'
+#' ## The `meta` object
+#'
+#' Section 1.9, "CITATION files", of *Writing R Extensions* (R Core Team 2026)
+#' specifies how to create dynamic `CITATION` files using a `meta` object.
+#' [cff_read_citation()] makes every field supplied in `meta`, including custom
+#' `DESCRIPTION` fields, available to the `CITATION` file. When `cff_create()`
+#' reads a package `CITATION` file, it constructs `meta` from all fields in that
+#' package's `DESCRIPTION`. With `meta = NULL`, only default encoding metadata
+#' is supplied. If the file cannot be evaluated with those metadata,
+#' `cff_read_citation()` returns `NULL` rather than substituting metadata from
+#' another package.
+#'
 #' @param path A path to a file.
 #' @param encoding Encoding to be assumed for `path`. See [base::readLines()].
 #' @param meta A package metadata object as obtained by
@@ -39,21 +54,6 @@
 #'
 #' Learn more about the \CRANpkg{cffr} class system in [cff_class].
 #'
-#' @details
-#' For details of `cff_read_description()`, see [cff_create()].
-#'
-#' ## The `meta` object
-#'
-#' Section 1.9, "CITATION files", of *Writing R Extensions* (R Core Team 2026)
-#' specifies how to create dynamic `CITATION` files using a `meta` object.
-#' [cff_read_citation()] makes every field supplied in `meta`, including custom
-#' `DESCRIPTION` fields, available to the `CITATION` file. When `cff_create()`
-#' reads a package `CITATION` file, it constructs `meta` from all fields in that
-#' package's `DESCRIPTION`. With `meta = NULL`, only default encoding metadata
-#' is supplied. If the file cannot be evaluated with those metadata,
-#' `cff_read_citation()` returns `NULL` rather than substituting metadata from
-#' another package.
-#'
 #' @references
 #' R Core Team (2026). *Writing R Extensions*.
 #' <https://cran.r-project.org/doc/manuals/r-release/R-exts.html>.
@@ -71,8 +71,9 @@
 #'
 #' @family reading
 #' @rdname cff_read
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Create a `cff` object from a `CITATION.cff` file.
 #' from_cff_file <- cff_read(system.file("examples/CITATION_basic.cff",
@@ -135,8 +136,8 @@ cff_read <- function(path, ...) {
 }
 
 #' @rdname cff_read
-#' @export
 #' @encoding UTF-8
+#' @export
 cff_read_cff_citation <- function(path, ...) {
   file_exist_abort(path, abort = TRUE, call = environment())
 
@@ -167,8 +168,8 @@ cff_yaml_sequence <- function(x) {
 }
 
 #' @rdname cff_read
-#' @export
 #' @encoding UTF-8
+#' @export
 cff_read_description <- function(
   path,
   cff_version = "1.2.0",
@@ -216,8 +217,8 @@ cff_read_description <- function(
 }
 
 #' @rdname cff_read
-#' @export
 #' @encoding UTF-8
+#' @export
 cff_read_citation <- function(path, meta = NULL, ...) {
   file_exist_abort(path, abort = TRUE, call = environment())
 
@@ -256,8 +257,8 @@ cff_read_citation_file <- function(path, meta) {
 
 #' @family bibtex
 #' @rdname cff_read
-#' @export
 #' @encoding UTF-8
+#' @export
 cff_read_bib <- function(path, encoding = "UTF-8", ...) {
   file_exist_abort(path, abort = TRUE, call = environment())
 

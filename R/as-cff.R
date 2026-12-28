@@ -11,6 +11,17 @@
 #' - `Bibtex` objects as produced by [utils::toBibtex()].
 #' - Default: Other inputs are first coerced with [base::as.list()].
 #'
+#' @details
+#' `as.cff(x)` is an alias for `as_cff(x)`.
+#'
+#' For `as_cff.bibentry()` and `as_cff.Bibtex()`, see
+#' `vignette("bibtex-cff", package = "cffr")` to understand how the mapping is
+#' performed.
+#'
+#' [as_cff_person()] is preferred over `as_cff.person()` because it can handle
+#' `character` inputs such as `"Davis, Jr., Sammy"`. For `person` objects, both
+#' functions behave similarly.
+#'
 #' @param x A `person`, `bibentry` or other object that can be coerced to a
 #'   list.
 #' @param ... Additional arguments passed on to other methods.
@@ -30,17 +41,6 @@
 #'
 #' Learn more about the \CRANpkg{cffr} class system in [cff_class].
 #'
-#' @details
-#' `as.cff(x)` is an alias for `as_cff(x)`.
-#'
-#' For `as_cff.bibentry()` and `as_cff.Bibtex()`, see
-#' `vignette("bibtex-cff", package = "cffr")` to understand how the mapping is
-#' performed.
-#'
-#' [as_cff_person()] is preferred over `as_cff.person()` because it can handle
-#' `character` inputs such as `"Davis, Jr., Sammy"`. For `person` objects, both
-#' functions behave similarly.
-#'
 #' @seealso
 #' - [cff()] creates a full `cff` object from scratch.
 #' - [cff_modify()] modifies a `cff` object.
@@ -49,8 +49,9 @@
 #'
 #' @family conversions
 #' @rdname as_cff
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Convert a list to a `cff` object.
 #' cffobj <- as_cff(list(
@@ -82,15 +83,15 @@ as_cff <- function(x, ...) {
 }
 
 #' @rdname as_cff
-#' @export
 #' @encoding UTF-8
+#' @export
 as_cff.default <- function(x, ...) {
   as_cff(as.list(x), ...)
 }
 
 #' @rdname as_cff
-#' @export
 #' @encoding UTF-8
+#' @export
 as_cff.list <- function(x, ...) {
   # Clean up empty top-level values.
   clean_up <- vapply(x, is.null, FUN.VALUE = logical(1))
@@ -99,15 +100,15 @@ as_cff.list <- function(x, ...) {
 }
 
 #' @rdname as_cff
-#' @export
 #' @encoding UTF-8
+#' @export
 as_cff.person <- function(x, ...) {
   as_cff_person(x)
 }
 
 #' @rdname as_cff
-#' @export
 #' @encoding UTF-8
+#' @export
 as_cff.bibentry <- function(x, ...) {
   cff_ref <- as_cff_reference(x)
   clean_up <- vapply(cff_ref, is.null, FUN.VALUE = logical(1))
@@ -136,8 +137,8 @@ as_cff.bibentry <- function(x, ...) {
 }
 
 #' @rdname as_cff
-#' @export
 #' @encoding UTF-8
+#' @export
 as_cff.Bibtex <- function(x, ...) {
   tmp <- cff_tempfile(fileext = ".bib")
   on.exit(unlink(tmp), add = TRUE)
@@ -157,8 +158,8 @@ as_cff.Bibtex <- function(x, ...) {
 
 # nolint start
 #' @rdname as_cff
-#' @export
 #' @encoding UTF-8
+#' @export
 as.cff <- function(x) {
   as_cff(x)
 }

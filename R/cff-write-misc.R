@@ -6,6 +6,13 @@
 #' - [cff_write_citation()] creates an \R citation file as described in
 #'   Section 1.9 of *Writing R Extensions* (R Core Team 2026).
 #'
+#' @details
+#' When `x` is a `cff` object, it is first converted to a `bibentry` object
+#' using [as_bibentry()].
+#'
+#' For security reasons, if the file already exists, the function creates
+#' a backup copy in the same directory.
+#'
 #' @param x A [`bibentry`][utils::bibentry] or a [`cff`] object.
 #' @param file Name of the file to be created.
 #' @param append A logical value. If `TRUE`, append entries to an existing file.
@@ -20,13 +27,6 @@
 #' Invisibly returns `NULL`. This function is called for its side effect of
 #' writing a file.
 #'
-#' @details
-#' When `x` is a `cff` object, it is first converted to a `bibentry` object
-#' using [as_bibentry()].
-#'
-#' For security reasons, if the file already exists, the function creates
-#' a backup copy in the same directory.
-#'
 #' @references
 #' R Core Team (2026). *Writing R Extensions*.
 #' <https://cran.r-project.org/doc/manuals/r-release/R-exts.html>.
@@ -39,8 +39,9 @@
 #' @family bibtex
 #' @family writing
 #' @rdname cff_write_misc
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' bib <- bibentry("Misc",
 #'   title = "My title",
@@ -85,8 +86,10 @@ cff_write_bib <- function(
 
 #' @rdname cff_write_misc
 #' @name cff_write_citation
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Create an R citation file.
 #' # Use a system file.

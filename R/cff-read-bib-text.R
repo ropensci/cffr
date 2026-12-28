@@ -4,6 +4,13 @@
 #' Convert one or more complete BibTeX entries supplied as a `character` vector
 #' into a [`cff_ref_lst`] object.
 #'
+#' @details
+#' This function writes `x` to a temporary `*.bib` file and reads it using
+#' [cff_read_bib()].
+#'
+#' This function requires \CRANpkg{bibtex} (>= 0.5.0) and uses
+#' [bibtex::read.bib()] for parsing.
+#'
 #' @param x A `character` vector with one or more complete BibTeX entries.
 #' @param encoding Encoding to be assumed for `x`. See [base::readLines()].
 #' @param ... Arguments passed to [cff_read_bib()].
@@ -16,20 +23,14 @@
 #' Each element of the `cff_ref_lst` object has classes
 #' [`cff_ref`] and `cff`.
 #'
-#' @details
-#' This function writes `x` to a temporary `*.bib` file and reads it using
-#' [cff_read_bib()].
-#'
-#' This function requires \CRANpkg{bibtex} (>= 0.5.0) and uses
-#' [bibtex::read.bib()] for parsing.
-#'
 #' @seealso
 #' [cff_read_bib()] for reading `*.bib` files.
 #'
 #' @family bibtex
 #' @family reading
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' if (requireNamespace("bibtex", quietly = TRUE)) {
 #'   x <- c(

@@ -1,20 +1,20 @@
 # cffr (development version)
 
 - `as_bibentry()` and `toBibtex()` now use the same fallback for **BibTeX** `year` and `month`: `date-published` first and `date-released` otherwise. Entries that only have `date-released` now include a month.
-- `as_cff_person()` preserves all persons when splitting formatted strings with roles (#117, \@chenyangsu).
+- `as_cff_person()` preserves all persons when splitting formatted strings with roles (@chenyangsu, #117).
 - `cff_create()` now keeps the **CRAN** DOI in `doi` when the package `CITATION` file does not provide a DOI. Previously, the **CRAN** DOI was moved to `identifiers` and `doi` was left empty.
 - `cff_extract_to_bibtex()` and `cff_to_bibtex()` no longer ignore `what`, and the deprecation warning of `cff_to_bibtex()` now names the correct function.
 - `cff_write()` now restores the original `inst/CITATION` file when `r_citation = TRUE` and an error occurs before the file is replaced. It also closes the connection to the output file.
 
 # cffr 1.4.3
 
-- CRAN repository detection now ignores domain capitalization and trailing slashes while preserving URL path boundaries.
+- **CRAN** repository detection now ignores domain capitalization and trailing slashes while preserving URL path boundaries.
 - `as_bibentry()` now returns a `bibentry` object when `x` is `NULL`, using metadata from the package in the current working directory.
 - `as_cff.bibentry()` now selects the first `issn` of each `bibentry()`.
 - `as_cff.bibentry()` now preserves single keywords and generic institutions, removes empty keyword values, restores `collection-type: book-series` for **\@book** and **\@inbook** series, preserves legal commas in URLs, removes duplicate URLs and extracts DOI resolver URLs only when their paths are valid DOI values. Partial BibLaTeX publication dates retain their available year and month, while unsupported date values remain available for CFF validation. Resolver query and fragment components are excluded from DOI values, while original URL metadata is retained.
 - `[.cff_ref_lst()` and `[.cff_pers_lst()` now preserve their collection classes for subsets of any length.
-- `cff_create()` no longer creates duplicate identifiers when merging inferred CRAN metadata with `CITATION` metadata.
-- `cff_create()` now adds inferred CRAN DOIs only to packages available from CRAN. Dependency references retain extracted titles, abstracts, authors and citation years while adding their declared scope and version constraint, plus URLs and repository information from installed package metadata. A release date takes precedence over a citation year when available (#114).
+- `cff_create()` no longer creates duplicate identifiers when merging inferred **CRAN** metadata with `CITATION` metadata.
+- `cff_create()` now adds inferred **CRAN** DOIs only to packages available from **CRAN**. Dependency references retain extracted titles, abstracts, authors and citation years while adding their declared scope and version constraint, plus URLs and repository information from installed package metadata. A release date takes precedence over a citation year when available (#114).
 - `cff_create()` now preserves every recognized alternative license from `DESCRIPTION` instead of limiting the CFF output to two SPDX identifiers.
 - `cff_create()` now trims `X-schema.org-keywords` values, removes empty and duplicate values and preserves a single value as a one-item CFF keyword array.
 - `cff_read_cff_citation()` now preserves YAML sequences with one element, including `keywords`, while retaining invalid scalar values for CFF validation.
@@ -26,9 +26,9 @@
 - The JOSS paper is now linked as an external **pkgdown** article instead of being rebuilt as a package vignette.
 - **cli** messages now use more precise semantic markup, pluralization and public-facing error contexts.
 - `cff_gha_update()` now uses `path` when updating `.Rbuildignore`.
-- `cff_read_bib_text()` now rejects vectors that mix BibTeX entries with `.bib` file paths.
-- `cff_write_bib()` and `cff_write_citation()` now stop before modifying an existing file when its backup cannot be created, and backup numbering is no longer limited to 100 files.
+- `cff_read_bib_text()` now rejects vectors that mix **BibTeX** entries with `.bib` file paths.
 - `cff_write()` now formats the `inst/CITATION` update message correctly.
+- `cff_write_bib()` and `cff_write_citation()` now stop before modifying an existing file when its backup cannot be created, and backup numbering is no longer limited to 100 files.
 
 # cffr 1.4.1
 
@@ -49,9 +49,9 @@
 
 # cffr 1.2.1
 
-- `as_cff_person()` improves comment detection and parsing across its function family.
-- `cff_gha_update()` now runs in `ubuntu-latest` by default to save [**GitHub Actions** quota](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions#minute-multipliers) (#90, thanks to \@Pakillo).
 - The mapping of **CRAN** packages to SPDX codes was updated.
+- `as_cff_person()` improves comment detection and parsing across its function family.
+- `cff_gha_update()` now runs in `ubuntu-latest` by default to save [**GitHub Actions** quota](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions#minute-multipliers) (@Pakillo, #90).
 
 # cffr 1.2.0
 
@@ -74,8 +74,8 @@
 
 # cffr 1.0.1
 
-- `cff_write()` gains a new `encoding` argument to make it work with different encodings. See `iconv()`.
 - Fixed **NOTEs** caused by empty lines in documentation.
+- `cff_write()` gains a new `encoding` argument to make it work with different encodings. See `iconv()`.
 
 # cffr 1.0.0
 
@@ -175,7 +175,7 @@ warns when used, providing advice on the replacement function.
 
 # cffr 0.4.0
 
-- Fixed typo (#40, thanks to \@dpprdan).
+- Fixed typo (@dpprdan, #40).
 - Added `cff_from_bibtex()`.
 - Dependency URLs now behave consistently when **RSPM** is the default repository (for example, on **GitHub Actions** or **RStudio Cloud**).
 

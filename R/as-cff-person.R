@@ -18,18 +18,6 @@
 #' The inverse transformation (`cff_pers_lst` to `person`) can be performed
 #' with the methods [as.person.cff_pers()] and [as.person.cff_pers_lst()].
 #'
-#' @param x Any \R object.
-#' @param ... Ignored by this method.
-#'
-#' @returns
-#' An object with classes
-#' [`cff_pers_lst`] and [`cff`] representing `definitions.person` or
-#' `definitions.entity`, as defined in the following guide:
-#' ```{r child = "man/chunks/schema-guide.Rmd"}
-#' ```
-#' Each element of the `cff_pers_lst` object has classes
-#' [`cff_pers`] and `cff`. If `x` is empty, the result is `NULL`.
-#'
 #' @details
 #' `as_cff_person()` recognizes whether the input should be converted with the
 #' CFF reference for `definitions.person` or `definitions.entity`.
@@ -57,6 +45,18 @@
 #' email, ORCID and any other valid CFF key included in the comment, such as
 #' `website` or `affiliation`, are also extracted.
 #'
+#' @param x Any \R object.
+#' @param ... Ignored by this method.
+#'
+#' @returns
+#' An object with classes
+#' [`cff_pers_lst`] and [`cff`] representing `definitions.person` or
+#' `definitions.entity`, as defined in the following guide:
+#' ```{r child = "man/chunks/schema-guide.Rmd"}
+#' ```
+#' Each element of the `cff_pers_lst` object has classes
+#' [`cff_pers`] and `cff`. If `x` is empty, the result is `NULL`.
+#'
 #' @references
 #' Patashnik O (1988). "BIBTEXing."
 #' <https://ctan.math.illinois.edu/biblio/bibtex/base/btxdoc.pdf>.
@@ -72,8 +72,10 @@
 #' @rdname as_cff_person
 #' @name as_cff_person
 #' @order 1
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Create a person object.
 #' a_person <- person(
@@ -139,8 +141,9 @@ as_cff_person <- function(x, ...) {
 
 #' @rdname as_cff_person
 #' @order 2
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_cff_person.default <- function(x, ...) {
   # Keep the braces of `Bibtex` objects, since `clean_str()` removes them.
   if (!inherits(x, "Bibtex")) {
@@ -157,8 +160,9 @@ as_cff_person.default <- function(x, ...) {
 
 #' @rdname as_cff_person
 #' @order 3
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_cff_person.person <- function(x, ...) {
   the_obj <- lapply(x, create_person_from_r)
 
@@ -171,8 +175,9 @@ as_cff_person.person <- function(x, ...) {
 
 #' @rdname as_cff_person
 #' @order 4
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as_cff_person.character <- function(x, ...) {
   # It may already be protected.
   if (any(grepl("{", x, fixed = TRUE))) {

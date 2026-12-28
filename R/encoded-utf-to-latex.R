@@ -3,22 +3,24 @@
 #' @description
 #' Transform UTF-8 text into LaTeX special characters.
 #'
+#' @details
+#' This is a variation of [tools::encoded_text_to_latex()] with some
+#' additional replacements for better compatibility.
+#'
 #' @param x A string, possibly encoded in UTF-8.
 #'
 #' @returns A [character][base::character] vector with the corresponding
 #' transformations.
-#'
-#' @details
-#' This is a variation of [tools::encoded_text_to_latex()] with some
-#' additional replacements for better compatibility.
 #'
 #' @seealso [tools::encoded_text_to_latex()].
 #'
 #' @family bibtex
 #' @keywords internal
 #' @importFrom tools encoded_text_to_latex
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Full range of supported characters in R.
 #' library(tools)

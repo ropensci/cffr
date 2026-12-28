@@ -13,9 +13,6 @@
 #' that reminds you to update your `CITATION.cff` file. This is a wrapper around
 #' [usethis::use_git_hook()].
 #'
-#' @returns
-#' Invisibly returns `NULL`. This function is called for its side effects.
-#'
 #' @details
 #' This function installs a pre-commit hook using
 #' [usethis::use_git_hook()].
@@ -55,6 +52,9 @@
 #' function deletes the whole `.git/hooks/pre-commit` file, including any other
 #' checks that you may have added to it.
 #'
+#' @returns
+#' Invisibly returns `NULL`. This function is called for its side effects.
+#'
 #' @seealso
 #' - [usethis::use_git_hook()], which is the underlying function used by
 #'   `cff_git_hook_install()`.
@@ -63,8 +63,10 @@
 #'
 #' @family git
 #' @name cff_git_hook
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \dontrun{
 #' cff_git_hook_install()
@@ -93,8 +95,8 @@ cff_has_usethis <- function() {
 # nocov end
 
 #' @rdname cff_git_hook
-#' @export
 #' @encoding UTF-8
+#' @export
 cff_git_hook_remove <- function() {
   # nocov start
   hookfile <- file.path(".git", "hooks", "pre-commit")

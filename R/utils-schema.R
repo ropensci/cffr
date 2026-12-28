@@ -29,8 +29,10 @@
 #'
 #' @family schemas
 #' @name cff_schema
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' cff_schema_keys(sorted = TRUE)
 cff_schema_keys <- function(sorted = FALSE) {
@@ -90,8 +92,9 @@ cff_schema_keys <- function(sorted = FALSE) {
 }
 
 #' @rdname cff_schema
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Valid license keys.
 #' head(cff_schema_keys_license(), 20)
@@ -106,8 +109,9 @@ cff_schema_keys_license <- function() {
 }
 
 #' @rdname cff_schema
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' cff_schema_definitions_person()
 cff_schema_definitions_person <- function() {
@@ -134,8 +138,9 @@ cff_schema_definitions_person <- function() {
 }
 
 #' @rdname cff_schema
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' cff_schema_definitions_entity()
 cff_schema_definitions_entity <- function() {
@@ -160,8 +165,9 @@ cff_schema_definitions_entity <- function() {
 }
 
 #' @rdname cff_schema
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' cff_schema_definitions_refs()
 cff_schema_definitions_refs <- function() {

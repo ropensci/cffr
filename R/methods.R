@@ -1,15 +1,17 @@
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 print.cff <- function(x, ...) {
   cat(yaml::as.yaml(x))
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 c.cff <- function(..., recursive = FALSE) {
   args <- list(...)
   args <- lapply(args, unclass)
@@ -27,8 +29,9 @@ c.cff <- function(..., recursive = FALSE) {
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 `[.cff_ref_lst` <- function(x, i) {
   rval <- unclass(x)[i]
   class(rval) <- class(x)
@@ -37,8 +40,9 @@ c.cff <- function(..., recursive = FALSE) {
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 `[.cff_pers_lst` <- function(x, i) {
   rval <- unclass(x)[i]
   class(rval) <- class(x)
@@ -48,8 +52,9 @@ c.cff <- function(..., recursive = FALSE) {
 # nolint start
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.data.frame.cff <- function(x, row.names = NULL, optional = FALSE, ...) {
   # For better dispatching.
   x <- as_cff(as.list(x))
@@ -91,8 +96,9 @@ as.data.frame.cff <- function(x, row.names = NULL, optional = FALSE, ...) {
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.data.frame.cff_pers_lst <- function(
   x,
   row.names = NULL,
@@ -105,8 +111,9 @@ as.data.frame.cff_pers_lst <- function(
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.data.frame.cff_pers <- function(
   x,
   row.names = NULL,
@@ -132,8 +139,9 @@ as.data.frame.cff_pers <- function(
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.data.frame.cff_ref_lst <- function(
   x,
   row.names = NULL,
@@ -154,8 +162,9 @@ as.data.frame.cff_ref_lst <- function(
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.data.frame.cff_ref <- function(
   x,
   row.names = NULL,
@@ -227,24 +236,27 @@ cff_df_name <- function(nm) {
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 head.cff <- function(x, n = 6L, ...) {
   as_cff(NextMethod())
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 tail.cff <- function(x, n = 6L, ...) {
   as_cff(NextMethod())
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.list.cff <- function(x, ...) {
   xl <- rapply(
     x,
@@ -262,8 +274,9 @@ as.list.cff <- function(x, ...) {
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 toBibtex.cff <- function(
   object,
   ...,
@@ -274,40 +287,45 @@ toBibtex.cff <- function(
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 toBibtex.cff_ref_lst <- function(object, ...) {
   toBibtex(as_bibentry(object), ...)
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 toBibtex.cff_ref <- function(object, ...) {
   toBibtex(as_bibentry(object), ...)
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 toBibtex.cff_pers_lst <- function(object, ...) {
   toBibtex(as.person(object), ...)
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 toBibtex.cff_pers <- function(object, ...) {
   toBibtex(as.person(object), ...)
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.person.cff_pers <- function(x) {
   # Wrap in a list to dispatch to the next method.
   x_l <- list(as.list(x))
@@ -316,8 +334,9 @@ as.person.cff_pers <- function(x) {
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.person.cff_pers_lst <- function(x) {
   pers <- lapply(x, make_r_person)
 
@@ -340,24 +359,27 @@ as.person.cff_pers_lst <- function(x) {
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.person.cff <- function(x) {
   cli::cli_abort("The {.fn as.person.cff} method is not implemented yet.")
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.person.cff_ref <- function(x) {
   cli::cli_abort("The {.fn as.person.cff_ref} method is not implemented yet.")
 }
 
 #' @rdname cff_class
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 as.person.cff_ref_lst <- function(x) {
   cli::cli_abort(
     "The {.fn as.person.cff_ref_lst} method is not implemented yet."

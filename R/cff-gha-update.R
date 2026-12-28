@@ -10,11 +10,6 @@
 #'   `main` or `master` branch.
 #' - You run the workflow manually.
 #'
-#' @param path Project root directory.
-#' @param overwrite A logical value. If `TRUE`, overwrite an existing workflow.
-#'
-#' @inherit cff_git_hook return
-#'
 #' @details
 #' If `path` contains an `.Rbuildignore` file, this function also adds the
 #' pattern `"^\.github$"` to it.
@@ -28,9 +23,15 @@
 #'
 #' ```
 #'
+#' @param path Project root directory.
+#' @param overwrite A logical value. If `TRUE`, overwrite an existing workflow.
+#'
+#' @inherit cff_git_hook return
+#'
 #' @family git
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \dontrun{
 #' cff_gha_update()

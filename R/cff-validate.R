@@ -29,8 +29,9 @@
 #' ```
 #'
 #' @family core
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' # Full `.cff` example.

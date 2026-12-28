@@ -10,8 +10,9 @@
 #' @family deprecated
 #' @rdname deprecated_cff_to_bib
 #' @keywords internal
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' # From a `cff` object.
@@ -39,8 +40,8 @@ cff_extract_to_bibtex <- function(
 
 #' @rdname deprecated_cff_to_bib
 #' @keywords internal
-#' @export
 #' @encoding UTF-8
+#' @export
 cff_to_bibtex <- function(x, what = c("preferred", "references", "all")) {
   if (requireNamespace("lifecycle", quietly = TRUE)) {
     lifecycle::deprecate_warn(
@@ -72,8 +73,9 @@ cff_to_bibtex <- function(x, what = c("preferred", "references", "all")) {
 #' @family deprecated
 #' @rdname deprecated_cff_from_bib
 #' @keywords internal
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' if (requireNamespace("bibtex", quietly = TRUE)) {
 #'   x <- c(
@@ -142,8 +144,9 @@ cff_from_bibtex <- function(x, encoding = "UTF-8", ...) {
 #' @family deprecated
 #' @rdname deprecated_write
 #' @keywords internal
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' bib <- bibentry("Misc",
 #'   title = "My title",
@@ -174,8 +177,8 @@ write_bib <- function(
 }
 
 #' @rdname deprecated_write
-#' @export
 #' @encoding UTF-8
+#' @export
 write_citation <- function(
   x,
   file = "./inst/CITATION",
@@ -210,8 +213,9 @@ write_citation <- function(
 #' @family deprecated
 #' @rdname deprecated_cff_person
 #' @keywords internal
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Create a person object.
 #' a_person <- person(
@@ -259,9 +263,8 @@ cff_parse_person <- function(person) {
 }
 
 #' @rdname deprecated_cff_person
-#' @export
 #' @encoding UTF-8
-#'
+#' @export
 cff_parse_person_bibtex <- function(person) {
   if (requireNamespace("lifecycle", quietly = TRUE)) {
     lifecycle::deprecate_warn(
@@ -287,8 +290,9 @@ cff_parse_person_bibtex <- function(person) {
 #' @family deprecated
 #' @rdname deprecated_cff_bibentry
 #' @keywords internal
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' bib <- citation("base")
 #' bib

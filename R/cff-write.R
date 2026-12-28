@@ -7,6 +7,17 @@
 #' [cff_create()] to create the [`cff`] object, then writes it to a
 #' YAML-formatted file in one command.
 #'
+#' @details
+#' For details of `authors_roles` and dependency extraction, see [cff_create()].
+#'
+#' The `x` argument identifies the metadata source. It does not determine the
+#' output directory. This allows you to create a `CITATION.cff` file from a
+#' package or file located outside the current working directory.
+#'
+#' When creating and writing a `CITATION.cff` file for a package in the current
+#' working directory, this function adds the pattern `"^CITATION\.cff$"` to
+#' the local `.Rbuildignore` file.
+#'
 #' @param outfile The name and path of the `CITATION.cff` to be created.
 #'   Relative paths are resolved from the current working directory,
 #'   independently of the source specified in `x`.
@@ -28,25 +39,15 @@
 #' Invisibly returns the generated [`cff`] object. This function is called
 #' primarily for its side effect of writing a `CITATION.cff` file.
 #'
-#' @details
-#' For details of `authors_roles` and dependency extraction, see [cff_create()].
-#'
-#' The `x` argument identifies the metadata source. It does not determine the
-#' output directory. This allows you to create a `CITATION.cff` file from a
-#' package or file located outside the current working directory.
-#'
-#' When creating and writing a `CITATION.cff` file for a package in the current
-#' working directory, this function adds the pattern `"^CITATION\.cff$"` to
-#' the local `.Rbuildignore` file.
-#'
 #' @seealso
 #' ```{r child = "man/chunks/schema-guide.Rmd"}
 #' ```
 #'
 #' @family core
 #' @family writing
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' tmpfile <- tempfile(fileext = ".cff")
