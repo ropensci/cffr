@@ -31,3 +31,13 @@ local_mock_package <- function(
 
   path
 }
+
+local_mock_r_citation <- function() {
+  dir.create("inst")
+  file.copy(
+    system.file("examples/CITATION_basic", package = "cffr"),
+    "inst/CITATION"
+  )
+
+  readLines("inst/CITATION")
+}

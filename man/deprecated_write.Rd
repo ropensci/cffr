@@ -19,8 +19,7 @@ write_citation(
 \arguments{
 \item{x}{A \code{\link[utils:bibentry]{bibentry}} or a \code{\link{cff}} object.}
 
-\item{file}{Name of the file to be created. If \code{NULL}, the lines are
-displayed instead.}
+\item{file}{Name of the file to be created.}
 
 \item{append}{A logical value. If \code{TRUE}, append entries to an existing file.}
 
@@ -31,7 +30,7 @@ characters only.}
 }
 \value{
 Invisibly returns \code{NULL}. This function is called for its side effect of
-writing a file or displaying its contents.
+writing a file.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{\link[=cff_write_bib]{cff_write_bib()}} or

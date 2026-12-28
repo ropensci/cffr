@@ -34,7 +34,7 @@ cff_extract_to_bibtex <- function(
       details = "Function renamed, use `as_bibentry()` instead."
     )
   }
-  as_bibentry(x, what)
+  as_bibentry(x, what = what)
 }
 
 #' @rdname deprecated_cff_to_bib
@@ -45,11 +45,11 @@ cff_to_bibtex <- function(x, what = c("preferred", "references", "all")) {
   if (requireNamespace("lifecycle", quietly = TRUE)) {
     lifecycle::deprecate_warn(
       "1.0.0",
-      "cff_extract_to_bibtex()",
+      "cff_to_bibtex()",
       details = "Function renamed, use `as_bibentry()` instead."
     )
   }
-  as_bibentry(x, what)
+  as_bibentry(x, what = what)
 }
 
 #' Previous API: create a [`cff`] object from BibTeX entries
@@ -132,7 +132,7 @@ cff_from_bibtex <- function(x, encoding = "UTF-8", ...) {
 #'
 #' @returns
 #' Invisibly returns `NULL`. This function is called for its side effect of
-#' writing a file or displaying its contents.
+#' writing a file.
 #'
 #' @seealso
 #' - [cff_write_bib()] for writing `*.bib` files.

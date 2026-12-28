@@ -196,14 +196,31 @@ make_bibkey <- function(tobibentry) {
   key
 }
 
+#' Get the date used as a fallback for the BibTeX year and month
+#'
+#' @param x A `cff` object or list with CFF reference keys.
+#' @returns The value of `date-published`, the value of `date-released` when
+#'   the former is missing or `NULL` when both are missing.
+#' @noRd
+get_bib_date <- function(x) {
+  date <- clean_str(x$`date-published`)
+
+  if (is.null(date)) {
+    date <- clean_str(x$`date-released`)
+  }
+
+  date
+}
+
 get_bib_month <- function(x) {
   m <- x$month
 
   # Fallback.
+  date <- get_bib_date(x)
 
-  if (is.null(m) && !is.null(x$`date-published`)) {
-    # Use YYYY-MM-DD to be valid in CFF.
-    m <- as.integer(format(as.Date(x$`date-published`), "%m"))
+  if (is.null(m) && !is.null(date)) {
+    # Omit the month when the date cannot be parsed.
+    m <- tryCatch(format(as.Date(date), "%m"), error = function(e) NULL)
   }
 
   # Try to get a three-letter month string.
@@ -223,17 +240,19 @@ get_bib_year <- function(x) {
   year <- x$year
 
   # Fallback.
+  date <- get_bib_date(x)
 
-  if (is.null(year) && !is.null(x$`date-released`)) {
+  if (is.null(year) && !is.null(date)) {
     # Use YYYY-MM-DD to be valid in CFF.
-    year <- substr(x$`date-released`, 1, 4)
+    year <- substr(date, 1, 4)
   }
 
   clean_str(year)
 }
 
 initial_bibtype <- function(type) {
-  switch(tolower(type),
+  switch(
+    tolower(type),
     "article" = "article",
     "book" = "book",
     "manual" = "manual",

@@ -11,16 +11,17 @@
 #'   Relative paths are resolved from the current working directory,
 #'   independently of the source specified in `x`.
 #' @param r_citation A logical value. If `TRUE`, the \R package
-#'   citation (`inst/CITATION`) is created or updated relative to the current
-#'   working directory. **No backup copy is created**. For more control, use
+#'   citation (`inst/CITATION`) is created or replaced relative to the current
+#'   working directory. **No backup copy is kept**, but the original file is
+#'   restored if an error occurs before it is replaced. For more control, use
 #'   [cff_write_citation()].
 #' @param verbose A logical value. If `TRUE`, the function displays
 #'   informative messages.
 #' @param validate A logical value. If `TRUE`, validate the new file with
 #'   [cff_validate()].
-#' @param encoding The name of the encoding to be assumed. Default is `"UTF-8"`,
-#'   but it can be any other value accepted by [base::iconv()], such as
-#'   `"ASCII//TRANSLIT"`.
+#' @param encoding The name of the encoding used to write `outfile`. Default is
+#'   `"UTF-8"`, but it can be any other value accepted by [base::iconv()], such
+#'   as `"ASCII//TRANSLIT"`.
 #' @inheritParams cff_create
 #'
 #' @returns
@@ -74,7 +75,11 @@ cff_write <- function(
     x <- getwd()
   }
 
-  cff_remove_existing_r_citation(r_citation)
+  # Issue 86: set `inst/CITATION` aside so it does not feed the new metadata.
+  # Restore it if the function exits before regenerating the file.
+  stash <- cff_stash_r_citation(r_citation)
+  completed <- FALSE
+  on.exit(cff_unstash_r_citation(stash, restore = !completed), add = TRUE)
 
   citat <- cff_create(
     x,
@@ -95,15 +100,62 @@ cff_write <- function(
 
   # Update `inst/CITATION` when requested.
   auto_r_citation(r_citation = r_citation, outfile = outfile, verbose = verbose)
+  completed <- TRUE
 
   invisible(citat)
 }
 
-cff_remove_existing_r_citation <- function(r_citation) {
-  # Issue 86: remove "inst/CITATION" first.
-  if (r_citation) {
-    unlink("./inst/CITATION")
+#' Set the existing `inst/CITATION` file aside
+#'
+#' Move the file to a temporary location. Stop without modifying it when it
+#' cannot be copied.
+#'
+#' @param r_citation A logical value. If `FALSE`, do nothing.
+#' @param call The execution environment used to report errors.
+#' @returns A list with the original `path` and the temporary `backup`, or
+#'   `NULL` when there is nothing to set aside.
+#' @noRd
+cff_stash_r_citation <- function(r_citation, call = parent.frame()) {
+  path <- file.path(getwd(), "inst", "CITATION")
+
+  if (!r_citation || !file_exist_abort(path)) {
+    return(NULL)
   }
+
+  backup <- cff_tempfile()
+  if (!isTRUE(cff_copy_backup(path, backup))) {
+    cli::cli_abort(
+      c(
+        "Cannot back up {.file inst/CITATION}.",
+        "i" = "The original file has not been modified."
+      ),
+      class = "cffr_error_backup",
+      call = call
+    )
+  }
+  unlink(path)
+
+  list(path = path, backup = backup)
+}
+
+#' Discard or restore the file set aside by `cff_stash_r_citation()`
+#'
+#' @param stash The value returned by `cff_stash_r_citation()`.
+#' @param restore A logical value. If `TRUE`, copy the file back to its
+#'   original path, replacing any partially written file.
+#' @returns `NULL`, invisibly.
+#' @noRd
+cff_unstash_r_citation <- function(stash, restore) {
+  if (is.null(stash)) {
+    return(invisible(NULL))
+  }
+
+  if (restore) {
+    file.copy(stash$backup, stash$path, overwrite = TRUE)
+  }
+  unlink(stash$backup)
+
+  invisible(NULL)
 }
 
 cff_normalize_outfile <- function(outfile) {
@@ -169,7 +221,7 @@ cff_update_rbuildignore <- function(x, outfile, verbose) {
   ignore <- unique(c(ignore, "^CITATION\\.cff$"))
 
   if (verbose) {
-    cli::cli_alert_info("Adding {.file {outfile}} to {.file .Rbuildignore}.")
+    cli::cli_alert_info("Adding {.file CITATION.cff} to {.file .Rbuildignore}.")
   }
   writeLines(ignore, ".Rbuildignore")
 

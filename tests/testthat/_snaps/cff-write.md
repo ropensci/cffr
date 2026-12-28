@@ -113,3 +113,28 @@
           version = {1.0.0},
         }
 
+# cff_write restores inst/CITATION when cff_create fails
+
+    Code
+      cff_write(keys = list("unnamed"), r_citation = TRUE, verbose = FALSE)
+    Condition
+      Error in `cff_create()`:
+      ! Elements in `keys` must be named.
+
+# cff_write restores inst/CITATION over a partial replacement
+
+    Code
+      cff_write(r_citation = TRUE, verbose = FALSE)
+    Condition
+      Error:
+      ! Cannot write the citation.
+
+# cff_write keeps inst/CITATION when it cannot be set aside
+
+    Code
+      cff_write(r_citation = TRUE, verbose = FALSE)
+    Condition
+      Error in `cff_write()`:
+      ! Cannot back up 'inst/CITATION'.
+      i The original file has not been modified.
+

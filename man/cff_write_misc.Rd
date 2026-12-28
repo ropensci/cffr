@@ -26,8 +26,7 @@ cff_write_citation(
 \arguments{
 \item{x}{A \code{\link[utils:bibentry]{bibentry}} or a \code{\link{cff}} object.}
 
-\item{file}{Name of the file to be created. If \code{NULL}, the lines are
-displayed instead.}
+\item{file}{Name of the file to be created.}
 
 \item{append}{A logical value. If \code{TRUE}, append entries to an existing file.}
 
@@ -52,7 +51,7 @@ See \code{vignette("r-cff", package = "cffr")}.}
 }
 \value{
 Invisibly returns \code{NULL}. This function is called for its side effect of
-writing a file or displaying its contents.
+writing a file.
 }
 \description{
 Export \R objects representing citations to specific file formats:

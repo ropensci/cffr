@@ -16,6 +16,17 @@ test_that("cff_to_bibtex delegates with a deprecation warning", {
   expect_identical(current, old1)
 })
 
+test_that("deprecated BibTeX converters forward what", {
+  withr::local_options(lifecycle_verbosity = "quiet")
+  path <- system.file("examples/CITATION_complete.cff", package = "cffr")
+  a_cff <- cff_read(path)
+  expected <- as_bibentry(a_cff, what = "references")
+
+  expect_false(identical(expected, as_bibentry(a_cff)))
+  expect_identical(cff_extract_to_bibtex(a_cff, "references"), expected)
+  expect_identical(cff_to_bibtex(a_cff, "references"), expected)
+})
+
 test_that("cff_from_bibtex delegates with a deprecation warning", {
   # From file
   x2 <- system.file("examples/example.bib", package = "cffr")

@@ -250,6 +250,55 @@ test_that("cff_write creates and updates inst/CITATION in a mock package", {
   expect_snapshot(auto_cit3)
 })
 
+test_that("cff_write replaces inst/CITATION without reading the old file", {
+  local_mock_package()
+  original <- local_mock_r_citation()
+
+  res <- cff_write(r_citation = TRUE, verbose = FALSE)
+
+  expect_true(cff_validate(res, verbose = FALSE))
+  expect_null(res$`preferred-citation`)
+  expect_false(identical(readLines("inst/CITATION"), original))
+  expect_identical(list.files("inst"), "CITATION")
+})
+
+test_that("cff_write restores inst/CITATION when cff_create fails", {
+  local_mock_package()
+  original <- local_mock_r_citation()
+
+  expect_snapshot(
+    cff_write(keys = list("unnamed"), r_citation = TRUE, verbose = FALSE),
+    error = TRUE
+  )
+
+  expect_identical(readLines("inst/CITATION"), original)
+  expect_false(file.exists("CITATION.cff"))
+})
+
+test_that("cff_write restores inst/CITATION over a partial replacement", {
+  local_mock_package()
+  original <- local_mock_r_citation()
+  local_mocked_bindings(cff_write_citation = function(x, file, ...) {
+    writeLines("partial", file)
+    stop("Cannot write the citation.", call. = FALSE)
+  })
+
+  expect_snapshot(cff_write(r_citation = TRUE, verbose = FALSE), error = TRUE)
+
+  expect_identical(readLines("inst/CITATION"), original)
+  expect_true(cff_validate("CITATION.cff", verbose = FALSE))
+})
+
+test_that("cff_write keeps inst/CITATION when it cannot be set aside", {
+  local_mock_package()
+  original <- local_mock_r_citation()
+  local_mocked_bindings(cff_copy_backup = function(from, to) FALSE)
+
+  expect_snapshot(cff_write(r_citation = TRUE, verbose = FALSE), error = TRUE)
+
+  expect_identical(readLines("inst/CITATION"), original)
+})
+
 test_that("cff_write_citation creates inst/CITATION in a mock package", {
   skip_on_cran()
 

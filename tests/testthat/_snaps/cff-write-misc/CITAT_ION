@@ -11,6 +11,7 @@ bibentry(bibtype = "Misc",
                          family = "Basic",
                          email = "marcbasic@gmail.com"),
          year = "1999",
+         month = "jan",
          url = "https://basic.github.io/package",
          abstract = "A very basic description. Should parse without problems. I have a Date",
          version = "0.1.6")

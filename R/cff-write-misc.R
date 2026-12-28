@@ -7,8 +7,7 @@
 #'   Section 1.9 of *Writing R Extensions* (R Core Team 2026).
 #'
 #' @param x A [`bibentry`][utils::bibentry] or a [`cff`] object.
-#' @param file Name of the file to be created. If `NULL`, the lines are
-#'   displayed instead.
+#' @param file Name of the file to be created.
 #' @param append A logical value. If `TRUE`, append entries to an existing file.
 #' @param verbose A logical value. If `TRUE`, display informative messages.
 #' @param ascii A logical value. If `TRUE`, write entries using ASCII
@@ -19,7 +18,7 @@
 #'
 #' @returns
 #' Invisibly returns `NULL`. This function is called for its side effect of
-#' writing a file or displaying its contents.
+#' writing a file.
 #'
 #' @details
 #' When `x` is a `cff` object, it is converted to BibTeX using

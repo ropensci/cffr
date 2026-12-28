@@ -1,6 +1,10 @@
 # cffr (development version)
 
+- `as_bibentry()` and `toBibtex()` now use the same fallback for **BibTeX** `year` and `month`: `date-published` first and `date-released` otherwise. Entries that only have `date-released` now include a month.
 - `as_cff_person()` preserves all persons when splitting formatted strings with roles (#117, \@chenyangsu).
+- `cff_create()` now keeps the **CRAN** DOI in `doi` when the package `CITATION` file does not provide a DOI. Previously, the **CRAN** DOI was moved to `identifiers` and `doi` was left empty.
+- `cff_extract_to_bibtex()` and `cff_to_bibtex()` no longer ignore `what`, and the deprecation warning of `cff_to_bibtex()` now names the correct function.
+- `cff_write()` now restores the original `inst/CITATION` file when `r_citation = TRUE` and an error occurs before the file is replaced.
 
 # cffr 1.4.3
 

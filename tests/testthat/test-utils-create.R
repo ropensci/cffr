@@ -45,6 +45,29 @@ test_that("citation merging retains one copy of each identifier", {
   expect_identical(identifier_values, c(cran_doi, other_doi))
 })
 
+test_that("citation merging keeps the CRAN DOI without a citation DOI", {
+  cran_doi <- "10.32614/CRAN.package.example"
+  desc_cff <- cff_modify(cff(), doi = cran_doi)
+  citation_list <- list(
+    type = "generic",
+    title = "Example package",
+    authors = as_cff_person("Jane Doe")
+  )
+
+  merged <- merge_desc_cit(desc_cff, as_cff(list(citation_list)))
+
+  expect_identical(merged$doi, cran_doi)
+  expect_null(merged$identifiers)
+  expect_true(cff_validate(merged, verbose = FALSE))
+
+  citation_list$doi <- "10.5678/example"
+  merged <- merge_desc_cit(desc_cff, as_cff(list(citation_list)))
+
+  expect_identical(merged$doi, "10.5678/example")
+  expect_identical(merged$identifiers[[1]]$value, cran_doi)
+  expect_true(cff_validate(merged, verbose = FALSE))
+})
+
 test_that("get_dependencies preserves package citation metadata", {
   skip_on_cran()
   desc_path <- system.file("DESCRIPTION", package = "cffr")

@@ -43,8 +43,9 @@ generated metadata.}
 GitHub, add the repository topics as keywords.}
 
 \item{r_citation}{A logical value. If \code{TRUE}, the \R package
-citation (\code{inst/CITATION}) is created or updated relative to the current
-working directory. \strong{No backup copy is created}. For more control, use
+citation (\code{inst/CITATION}) is created or replaced relative to the current
+working directory. \strong{No backup copy is kept}, but the original file is
+restored if an error occurs before it is replaced. For more control, use
 \code{\link[=cff_write_citation]{cff_write_citation()}}.}
 
 \item{dependencies}{A logical value. If \code{TRUE}, add installed package
@@ -59,9 +60,9 @@ informative messages.}
 \item{authors_roles}{Roles to be considered as authors of the package when
 generating the \code{CITATION.cff} file. See \strong{Details}.}
 
-\item{encoding}{The name of the encoding to be assumed. Default is \code{"UTF-8"},
-but it can be any other value accepted by \code{\link[base:iconv]{base::iconv()}}, such as
-\code{"ASCII//TRANSLIT"}.}
+\item{encoding}{The name of the encoding used to write \code{outfile}. Default is
+\code{"UTF-8"}, but it can be any other value accepted by \code{\link[base:iconv]{base::iconv()}}, such
+as \code{"ASCII//TRANSLIT"}.}
 }
 \value{
 Invisibly returns the generated \code{\link{cff}} object. This function is called

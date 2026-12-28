@@ -13,7 +13,7 @@
       old1 <- cff_to_bibtex(a_cff)
     Condition
       Warning:
-      `cff_extract_to_bibtex()` was deprecated in cffr 1.0.0.
+      `cff_to_bibtex()` was deprecated in cffr 1.0.0.
       i Function renamed, use `as_bibentry()` instead.
 
 # cff_from_bibtex delegates with a deprecation warning

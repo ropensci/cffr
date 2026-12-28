@@ -6,19 +6,21 @@ merge_desc_cit <- function(cffobj, citobj) {
   if (is.null(citobj)) {
     return(cffobj)
   }
-  # Handle CRAN DOI values.
+
+  cit_doi <- clean_str(citobj[[1]]$doi)
+  has_cran_doi <- isTRUE(grepl("CRAN", cffobj$doi, fixed = TRUE))
+
+  # A citation DOI takes precedence over the inferred CRAN DOI, which moves to
+  # `identifiers`. Without a citation DOI, the CRAN DOI remains in `doi`.
   cran_doi <- NULL
-  has_cran_doi <- FALSE
-  if (all(!is.null(cffobj$doi), grepl("CRAN", cffobj$doi, fixed = TRUE))) {
-    has_cran_doi <- TRUE
+  if (has_cran_doi && !is.null(cit_doi)) {
     cran_doi <- cffobj$doi
-    # Let the citation object take precedence.
     cffobj$doi <- NULL
   }
 
   # Add DOI from the citation if it is missing.
   if (is.null(cffobj$doi)) {
-    cffobj$doi <- clean_str(citobj[[1]]$doi)
+    cffobj$doi <- cit_doi
   }
 
   citobj <- as.list(citobj)
@@ -31,7 +33,7 @@ merge_desc_cit <- function(cffobj, citobj) {
   # Merge identifiers.
   merged_ids <- c(citobj[[1]]$identifiers, cffobjend$identifiers)
 
-  if (has_cran_doi) {
+  if (!is.null(cran_doi)) {
     cranid <- as_cff(list(list(type = "doi", value = clean_str(cran_doi))))
     merged_ids <- c(cranid, merged_ids)
   }

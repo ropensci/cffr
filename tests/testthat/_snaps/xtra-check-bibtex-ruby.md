@@ -104,6 +104,7 @@
         title = {An image-based data-driven analysis of cellular architecture in a developing tissue},
         author = {Jonas Hartmann and Mie Wong and Elisa Gallo and Darren Gilmour},
         year = {2020},
+        month = {jun},
         journal = {eLife},
         pages = {888},
         doi = {10.7554/eLife.55913},
