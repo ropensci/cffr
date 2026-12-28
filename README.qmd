@@ -68,7 +68,7 @@ fig-align="center" width="400"}
 ```
 
 See [Enhanced support for citations on
-**GitHub**](https://github.blog/news-insights/company-news/enhanced-support-citations-github/)
+**GitHub**](https://blog.github.com/news-insights/company-news/enhanced-support-citations-github/)
 [@smith2021] for more information.
 
 ### Related projects
