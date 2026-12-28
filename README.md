@@ -77,9 +77,8 @@ from **R** package metadata.
 its `CITATION` file, if present. **cffr** works best if your package
 passes `R CMD check` or `devtools::check()`.
 
-As of 2026-12-28 there are at least 676 repositories on GitHub using
-**cffr**. [Browse the search
-results](https://github.com/search?q=cffr%20path%3A**%2FCITATION.cff&type=code).
+See [some projects already using
+**cffr**](https://github.com/search?q=cffr%20path%3A**%2FCITATION.cff&type=code).
 
 ### Installation
 
@@ -172,6 +171,7 @@ test <- cff_create("knitr")
       url: https://yihui.org/knitr/
     repository: https://CRAN.R-project.org/package=knitr
     repository-code: https://github.com/yihui/knitr
+    commit: '1.53'
     url: https://yihui.org/knitr/
     date-released: '2026-12-23'
     contact:
@@ -321,22 +321,6 @@ test <- cff_create("knitr")
       year: '2026'
       doi: 10.32614/CRAN.package.bslib
     - type: software
-      title: 'DBI: R Database Interface'
-      notes: Suggests
-      url: https://dbi.r-dbi.org
-      repository: https://CRAN.R-project.org/package=DBI
-      authors:
-      - name: R Special Interest Group on Databases (R-SIG-DB)
-      - family-names: Wickham
-        given-names: Hadley
-      - family-names: Müller
-        given-names: Kirill
-        email: kirill@cynkra.com
-        orcid: https://orcid.org/0000-0002-1416-3412
-      year: '2026'
-      doi: 10.32614/CRAN.package.DBI
-      version: '>= 0.4-1'
-    - type: software
       title: 'digest: Create Compact Hash Digests of R Objects'
       notes: Suggests
       url: https://eddelbuettel.github.io/digest/
@@ -348,20 +332,6 @@ test <- cff_create("knitr")
         orcid: https://orcid.org/0000-0001-6419-907X
       year: '2025'
       doi: 10.32614/CRAN.package.digest
-    - type: software
-      title: 'gifski: Highest Quality GIF Encoder'
-      notes: Suggests
-      url: https://r-rust.r-universe.dev/gifski
-      repository: https://CRAN.R-project.org/package=gifski
-      authors:
-      - family-names: Ooms
-        given-names: Jeroen
-        email: jeroenooms@gmail.com
-        orcid: https://orcid.org/0000-0002-4035-0289
-      - name: Kornel Lesiński
-      - name: Authors of the dependency Rust crates
-      year: '2025'
-      doi: 10.32614/CRAN.package.gifski
     - type: software
       title: 'htmlwidgets: HTML Widgets for R'
       notes: Suggests
@@ -387,43 +357,6 @@ test <- cff_create("knitr")
       doi: 10.32614/CRAN.package.htmlwidgets
       version: '>= 0.7'
     - type: software
-      title: 'jpeg: Read and write JPEG images'
-      notes: Suggests
-      url: https://www.rforge.net/jpeg/
-      repository: https://CRAN.R-project.org/package=jpeg
-      authors:
-      - family-names: Urbanek
-        given-names: Simon
-        email: Simon.Urbanek@r-project.org
-        orcid: https://orcid.org/0000-0003-2297-1732
-      year: '2026'
-      doi: 10.32614/CRAN.package.jpeg
-    - type: software
-      title: 'magick: Advanced Graphics and Image-Processing in R'
-      notes: Suggests
-      url: https://docs.ropensci.org/magick/
-      repository: https://CRAN.R-project.org/package=magick
-      authors:
-      - family-names: Ooms
-        given-names: Jeroen
-        email: jeroenooms@gmail.com
-        orcid: https://orcid.org/0000-0002-4035-0289
-      year: '2026'
-      doi: 10.32614/CRAN.package.magick
-    - type: software
-      title: 'litedown: A Lightweight Version of R Markdown'
-      notes: Suggests
-      url: https://github.com/yihui/litedown
-      repository: https://CRAN.R-project.org/package=litedown
-      authors:
-      - family-names: Xie
-        given-names: Yihui
-        email: xie@yihui.name
-        orcid: https://orcid.org/0000-0003-0645-5666
-      year: '2026'
-      doi: 10.32614/CRAN.package.litedown
-      version: '>= 0.10'
-    - type: software
       title: 'mirai: Minimalist Async Evaluation Framework for R'
       notes: Suggests
       url: https://mirai.r-lib.org
@@ -447,18 +380,6 @@ test <- cff_create("knitr")
       year: '2026'
       doi: 10.32614/CRAN.package.otel
     - type: software
-      title: 'png: Read and write PNG images'
-      notes: Suggests
-      url: https://www.rforge.net/png/
-      repository: https://CRAN.R-project.org/package=png
-      authors:
-      - family-names: Urbanek
-        given-names: Simon
-        email: Simon.Urbanek@r-project.org
-        orcid: https://orcid.org/0000-0003-2297-1732
-      year: '2026'
-      doi: 10.32614/CRAN.package.png
-    - type: software
       title: 'ragg: Graphic Devices Based on AGG'
       notes: Suggests
       url: https://ragg.r-lib.org
@@ -473,46 +394,6 @@ test <- cff_create("knitr")
       year: '2026'
       doi: 10.32614/CRAN.package.ragg
       version: '>= 1.5.0'
-    - type: software
-      title: 'reticulate: Interface to ''Python'''
-      notes: Suggests
-      url: https://rstudio.github.io/reticulate/
-      repository: https://CRAN.R-project.org/package=reticulate
-      authors:
-      - family-names: Kalinowski
-        given-names: Tomasz
-        email: tomasz@posit.co
-      - family-names: Ushey
-        given-names: Kevin
-        email: kevin@posit.co
-      - family-names: Allaire
-        given-names: JJ
-        email: jj@posit.co
-      - family-names: Tang
-        given-names: Yuan
-        email: terrytangyuan@gmail.com
-        orcid: https://orcid.org/0000-0001-5243-233X
-      year: '2026'
-      doi: 10.32614/CRAN.package.reticulate
-      version: '>= 1.4'
-    - type: software
-      title: 'RSQLite: SQLite Interface for R'
-      notes: Suggests
-      url: https://rsqlite.r-dbi.org
-      repository: https://CRAN.R-project.org/package=RSQLite
-      authors:
-      - family-names: Müller
-        given-names: Kirill
-        email: kirill@cynkra.com
-        orcid: https://orcid.org/0000-0002-1416-3412
-      - family-names: Wickham
-        given-names: Hadley
-      - family-names: James
-        given-names: David A.
-      - family-names: Falcon
-        given-names: Seth
-      year: '2026'
-      doi: 10.32614/CRAN.package.RSQLite
     - type: software
       title: 'rlang: Functions for Base Types and Core R and ''Tidyverse'' Features'
       notes: Suggests
@@ -597,17 +478,6 @@ test <- cff_create("knitr")
       year: '2026'
       doi: 10.32614/CRAN.package.sass
     - type: software
-      title: 'showtext: Using Fonts More Easily in R Graphs'
-      notes: Suggests
-      url: https://github.com/yixuan/showtext
-      repository: https://CRAN.R-project.org/package=showtext
-      authors:
-      - family-names: Qiu
-        given-names: Yixuan
-        email: yixuan.qiu@cos.name
-      year: '2026'
-      doi: 10.32614/CRAN.package.showtext
-    - type: software
       title: 'styler: Non-Invasive Pretty Printing of R Code'
       notes: Suggests
       url: https://styler.r-lib.org
@@ -657,17 +527,6 @@ test <- cff_create("knitr")
       doi: 10.32614/CRAN.package.tinytex
       version: '>= 0.56'
     - type: software
-      title: 'webshot: Take Screenshots of Web Pages'
-      notes: Suggests
-      url: https://wch.github.io/webshot/
-      repository: https://CRAN.R-project.org/package=webshot
-      authors:
-      - family-names: Chang
-        given-names: Winston
-        email: winston@rstudio.com
-      year: '2023'
-      doi: 10.32614/CRAN.package.webshot
-    - type: software
       title: 'rstudioapi: Safely Access the RStudio API'
       notes: Suggests
       url: https://rstudio.github.io/rstudioapi/
@@ -687,33 +546,6 @@ test <- cff_create("knitr")
         email: gary@posit.co
       year: '2026'
       doi: 10.32614/CRAN.package.rstudioapi
-    - type: software
-      title: 'svglite: An ''SVG'' Graphics Device'
-      notes: Suggests
-      url: https://svglite.r-lib.org
-      repository: https://CRAN.R-project.org/package=svglite
-      authors:
-      - family-names: Wickham
-        given-names: Hadley
-        email: hadley@posit.co
-      - family-names: Henry
-        given-names: Lionel
-        email: lionel@posit.co
-      - family-names: Pedersen
-        given-names: Thomas Lin
-        email: thomas.pedersen@posit.co
-        orcid: https://orcid.org/0000-0002-5147-4711
-      - family-names: Luciani
-        given-names: T Jake
-        email: jake@apache.org
-      - family-names: Decorde
-        given-names: Matthieu
-        email: matthieu.decorde@ens-lyon.fr
-      - family-names: Lise
-        given-names: Vaudor
-        email: lise.vaudor@ens-lyon.fr
-      year: '2026'
-      doi: 10.32614/CRAN.package.svglite
 
 </details>
 
